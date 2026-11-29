@@ -115,6 +115,8 @@ emit "dist/$NAME-paywall.txt" "FiltroBR: anti-paywall" \
 ! in Tampermonkey for those." \
   cat src/paywall
 
+scripts/domains.sh
+
 # filters.txt is kept only so existing subscribers do not break.
 if ! cmp -s "dist/$NAME.txt" filters.txt; then
   cp "dist/$NAME.txt" filters.txt
