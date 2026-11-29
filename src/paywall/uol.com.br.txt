@@ -3,5 +3,3 @@ www1.folha.uol.com.br###paywall-flutuante
 ||paywall.folha.uol.com.br^
 @@||paywall.folha.uol.com.br/status.php^
 ||static.folha.uol.com.br/paywall/*
-! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
-folha.uol.com.br##+js(user-antipaywall.js)

@@ -1,3 +1,3 @@
 ! === diariodaregiao.com.br ===
-! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
-diariodaregiao.com.br##+js(user-antipaywall.js)
+! ported from user-antipaywall.js (8b06792), not yet tested in a browser
+diariodaregiao.com.br##.noticia-texto:style(display: block !important)

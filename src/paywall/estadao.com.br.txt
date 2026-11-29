@@ -1,3 +1,3 @@
 ! === estadao.com.br ===
-! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
-estadao.com.br##+js(user-antipaywall.js)
+! ported from user-antipaywall.js (8b06792), not yet tested in a browser
+estadao.com.br##+js(set-constant, pwz, noopFunc)

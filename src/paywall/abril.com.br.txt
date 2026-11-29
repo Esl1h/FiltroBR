@@ -1,4 +1,6 @@
 ! === abril.com.br ===
 ||abril.com.br/wp-content/plugins/abril-plugins/abril-paywall/js/paywall.js*
-! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
-abril.com.br##+js(user-antipaywall.js)
+! ported from user-antipaywall.js (8b06792), not yet tested in a browser
+abril.com.br##+js(remove-class, disabledByPaywall, body, stay)
+abril.com.br##.piano-offer-overlay
+abril.com.br###piano_offer

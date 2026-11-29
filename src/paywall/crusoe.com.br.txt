@@ -1,5 +1,5 @@
 ! === crusoe.com.br ===
 crusoe.com.br##.adwall-content
 crusoe.com.br###al-adwall-ui
-! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
-crusoe.com.br##+js(user-antipaywall.js)
+! ported from user-antipaywall.js (8b06792), not yet tested in a browser
+crusoe.com.br##+js(set-cookie, crs_subscriber, 1)

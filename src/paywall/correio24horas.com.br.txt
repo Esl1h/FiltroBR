@@ -1,3 +1,6 @@
 ! === correio24horas.com.br ===
-! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
-correio24horas.com.br##+js(user-antipaywall.js)
+! ported from user-antipaywall.js (8b06792), not yet tested in a browser
+correio24horas.com.br##[class^="paywall"]
+correio24horas.com.br##[id^="paywall"]
+correio24horas.com.br##+js(remove-attr, class, [class^=blocked], stay)
+correio24horas.com.br##.noticias-single__content__text:style(height: auto !important)
