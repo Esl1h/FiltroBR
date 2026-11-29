@@ -43,8 +43,8 @@ Os números `L<n>` são linhas do `filters.txt` no commit `8b06792`, descritas e
 ## Verificar antes de depender (por fase)
 
 Fase 2, scriptlets padrão (só sites brasileiros). Nada abaixo foi aberto num navegador:
-- Se o Brave tem `set-cookie`, `set-constant`, `remove-class`, `remove-attr` e `remove-cookie`, e se aceita o comportamento `stay` em `remove-class` e `remove-attr`.
-- Se `remove-cookie` sem argumento apaga todos os cookies, como o `eraseAllCookies()` do script antigo (diariopopular).
+- No lado do uBO, `tools/scriptlets_check.py` confirmou na wiki: `set-cookie`, `set-constant` e `remove-cookie` existem; `remove-class` e `remove-attr` existem mas estão obsoletos, substituídos pelos operadores `:remove-class()` e `:remove-attr()`, que o parser do adblock-rust 0.13.6 aceita. A wiki documenta o argumento `stay`. Não verificado: se o Brave tem esses scriptlets e operadores em execução. Migrar abril e correio24horas para os operadores quando houver teste num Brave real.
+- `remove-cookie`: a wiki marca o parâmetro como opcional, mas não diz que sem argumento apaga todos os cookies, como o `eraseAllCookies()` do script antigo (diariopopular). Não verificado. A wiki avisa que cookies de domínio de nível mais alto não são removidos.
 - Se o site da Folha tolera o bloqueio de `wall.json`. O script antigo devolvia `{paywall: "off", status: "ok"}`; se o bloqueio não bastar, testar `json-prune-fetch-response` e conferir se o Brave o suporta.
 - diariodaregiao: portado só o `:style(display: block)` de `.noticia-texto`. O script antigo escondia a primeira `.conteudo > .row`, e uma regra cosmética esconderia todas. Achar um seletor que pegue só o bloqueio.
 - correio24horas e abril: o script antigo repetia a limpeza a cada 1 s e depois de 10 s, e o port usa `stay`; conferir se cobre o que o site injeta tarde.
@@ -58,12 +58,18 @@ Fase 3, build. Ferramenta escolhida: `@adguard/agtree` 4.4.0 (`RawFilterListConv
 - O serial do RPZ é o horário do último commit em `src/network` (1 se não houver histórico git), então o CI precisa de clone completo (`fetch-depth: 0`).
 - `dist/domains/` não é gerado enquanto `src/network` estiver vazio; o build avisa e remove a pasta. Os testes usam fixtures em `tests/fixtures/`.
 
-Fase 4, qualidade:
-- Se o binding Python `adblock` expõe regras inválidas; se não, comparar a contagem de regras lidas com a de linhas.
-- Se a EasyList Portuguese ainda é mantida e se o FilterListBR segue ativo, com URL raw válida.
+Fase 4, qualidade. Decisões e o que ficou sem verificar:
+- O binding Python `adblock` não foi usado. A versão do PyPI é a 0.6.0, de julho de 2022: ignora em silêncio as regras que não entende, não expõe erro por regra e ignorou `:remove-class()` e `:has-text()`, que o motor atual aceita. `tools/compile_check` usa o crate Rust `adblock` 0.13.6 (2026-11-17), com `parse_filter`, que dá o motivo de cada rejeição, e com `css-validation`. Não verificado: a versão do adblock-rust e as features que o Brave compila hoje.
+- O parser aceita nome de operador inexistente (`:bogus-operator()`) e `:style(color)` sem valor, e o AGLint também não pega. Nada na Fase 4 valida isso.
+- `tools/scriptlets_check.py` lê os títulos `### nome.js` da wiki do uBO. Se o formato mudar, ele falha avisando (menos de 50 nomes lidos).
+- EasyList Portuguese segue mantida (repositório atualizado em 2026-11-09), com o URL `https://easylist-downloads.adblockplus.org/easylistportuguese.txt`. O FilterListBR (PrivLibSec) está parado desde 2021 e não é usado.
+- IDs da AdGuard confirmados pelo título da lista: 9 Spanish/Portuguese, 2 Base + EasyList, 3 Tracking Protection, 14 Annoyances.
+- `tools/dedupe.py` só acha cópia exata depois de normalizar; uma regra genérica upstream que cubra a nossa passa despercebida. Resultado de 2026-11-29: 0 de 122 regras iguais às das 11 listas upstream (com controle positivo, regras reais da AdGuard foram achadas).
+- `scripts/live-domains.sh` é sequencial e, no modo PR, só compara domínios ASCII. Sem domínios em `src/network`, o modo PR foi verificado num clone com commits de teste, não por teste automático.
+- `check.yml` foi simulado passo a passo num clone limpo, mas ainda não rodou no GitHub.
 
 Fase 5, distribuição:
-- Se o Brave segue o redirect 301 do raw do GitHub após o rename (`curl -sIL`).
+- Se o Brave segue o redirect do raw do GitHub após o rename. Em 2026-11-29 o `curl -sIL` da URL antiga (`Brave-Filters-and-Scriptlets/main/filters.txt`) respondeu 200; falta testar no Brave.
 - Campos atuais do schema de `list_catalog.json` do Brave.
 - Endpoint, paginação e limite de entradas da denylist da API do NextDNS.
 - Formato e termos de uso da lista "Evite esses Sites" do Procon-SP, antes de usá-la em `src/network/scams.txt`.
@@ -73,7 +79,7 @@ Fase 6, ranking de acesso:
 - Endpoint do Cloudflare Radar e se aceita filtro `location=BR`.
 
 Fase 7, crawler:
-- Qual caminho é viável em modo headless: engine adblock-rust via binding Python ou uBO carregado no Chromium do Playwright.
+- Qual caminho é viável em modo headless: o crate Rust `adblock` (já usado em `tools/compile_check`, ligado ao crawler por um binário ou binding próprio, porque o binding Python do PyPI está desatualizado) ou uBO carregado no Chromium do Playwright.
 
 Fase 9, catálogos:
 - Requisitos atuais de FilterLists.com, Brave `list_catalog.json`, uBO `assets.json`, `nextdns/metadata`, FiltersRegistry/HostlistsRegistry (a AdGuard pede 50 estrelas, a confirmar), Control D e RethinkDNS.

@@ -35,6 +35,8 @@ Sites que exigem spoof de User-Agent ou Referer (jota.info, ft.com, wsj.com, haa
 - Proibido: regra genérica sem domínio (`##.ad`), a menos que esta política a justifique; regra que esconda navegação, rodapé ou comentários (`#footer`, `nav`, `#comments`, `.mw-sidebar` e equivalentes); `:style()` estético.
 - Permitido: `:style()` funcional, como destravar rolagem (`overflow`) ou altura de artigo.
 
+O `scripts/lint.sh` confere estas regras (cabeçalho, evidência em regra nova, regra sem domínio, seletor proibido, `:style()` estético, duplicata e domínio protegido).
+
 ## Quando uma regra sai
 
 - Falso positivo confirmado.

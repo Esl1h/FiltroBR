@@ -50,7 +50,7 @@ Para as outras listas, troque `filtrobr.txt` por `filtrobr-ads.txt`, `filtrobr-a
 Estes itens estão no plano do projeto, mas não foram entregues. Este README só afirma o que já funciona.
 
 - Saídas de DNS (NextDNS, AdGuard Home, Pi-hole, hosts e outras). O gerador existe (`scripts/domains.sh`), mas ainda não há domínios em `src/network`, então `dist/domains/` não é publicado.
-- Verificação automática de que cada regra compila no motor do Brave e de que não duplica as listas upstream.
+- Verificação automática no GitHub Actions. O workflow `check.yml` está escrito e cada checagem roda localmente, mas ainda não houve uma execução no GitHub.
 - Métrica pública de cobertura.
 
 ### Quem assinava o `filters.txt`
@@ -61,7 +61,17 @@ O `filters.txt` na raiz continua existindo, idêntico a `dist/filtrobr.txt`, por
 
 Veja a [política de conteúdo](docs/POLICY.md) antes de propor uma regra. Anúncio não bloqueado, falso positivo ou paywall: abra uma [issue](https://github.com/Esl1h/FiltroBR/issues) com a URL, o navegador e as listas ativas.
 
-Para gerar as listas localmente: `npm ci --prefix tools/adguard && scripts/build.sh`. Para testar: `tests/check-dist.sh && tests/domains.sh`.
+Para gerar as listas localmente: `npm ci --prefix tools/adguard && scripts/build.sh`. As checagens do `check.yml` rodam assim:
+
+```
+scripts/lint.sh main
+cargo run --locked --release --manifest-path tools/compile_check/Cargo.toml -- dist/filtrobr.txt dist/filtrobr-ads.txt dist/filtrobr-annoyances.txt dist/filtrobr-paywall.txt
+python3 tools/scriptlets_check.py
+python3 tools/dedupe.py --base main
+scripts/live-domains.sh main
+```
+
+Os testes ficam em `tests/` (`tests/*.sh` e `python3 -m unittest discover -s tests -p 'test_*.py'`). O `compile_check` precisa do Rust (`cargo`), e a dedupe baixa cerca de 35 MB na primeira vez, com cache por ETag em `.cache/`.
 
 ### Licença
 
