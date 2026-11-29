@@ -35,13 +35,20 @@ body() {
     }'
 }
 
-# emit <out> <title> <description> <extra-header-lines> <source>...
+# to_adguard: uBO body on stdin, AdGuard syntax on stdout.
+to_adguard() {
+  node tools/adguard/convert.mjs
+}
+
+# emit <out> <title> <description> <extra-header-lines> <body-filter> <source>...
+# The filter is a command that rewrites the body (cat for none); the version only
+# moves when the filtered body changes.
 emit() {
-  local out=$1 title=$2 desc=$3 extra=$4
-  shift 4
+  local out=$1 title=$2 desc=$3 extra=$4 filter=$5
+  shift 5
   local files tmp="$WORK/body" today n=1 old=
   mapfile -t files < <(sources "$@")
-  body "${files[@]}" > "$tmp"
+  body "${files[@]}" | "$filter" > "$tmp"
 
   if [ -f "$out" ]; then
     if awk 'f { print } /^$/ && !f { f = 1 }' "$out" | cmp -s - "$tmp"; then
@@ -77,19 +84,28 @@ emit() {
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
+if [ ! -d tools/adguard/node_modules ]; then
+  echo 'missing AdGuard converter: run npm ci --prefix tools/adguard' >&2
+  exit 1
+fi
+
 mkdir -p dist
 
 emit "dist/$NAME.txt" "FiltroBR" \
   "Anúncios e incômodos em sites usados por brasileiros. Complementa a AdGuard Espanhol/Português, a EasyList e o uBlock filters." \
-  "" src/network src/ads src/annoyances src/allowlist/exceptions.txt
+  "" cat src/network src/ads src/annoyances src/allowlist/exceptions.txt
 
 emit "dist/$NAME-ads.txt" "FiltroBR: anúncios" \
   "Somente anúncios em sites usados por brasileiros." \
-  "" src/network src/ads
+  "" cat src/network src/ads
 
 emit "dist/$NAME-annoyances.txt" "FiltroBR: incômodos" \
   "Somente incômodos (newsletter, pedidos de assinatura, banners de WhatsApp e Google News) em sites usados por brasileiros." \
-  "" src/annoyances
+  "" cat src/annoyances
+
+emit "dist/$NAME-adguard.txt" "FiltroBR: AdGuard" \
+  "A lista principal convertida para a sintaxe do AdGuard (scriptlets e :style())." \
+  "" to_adguard src/network src/ads src/annoyances src/allowlist/exceptions.txt
 
 emit "dist/$NAME-paywall.txt" "FiltroBR: anti-paywall" \
   "Anti-paywall opcional, para uso pessoal, em sites brasileiros. Fica fora da lista principal de propósito." \
@@ -97,7 +113,7 @@ emit "dist/$NAME-paywall.txt" "FiltroBR: anti-paywall" \
 ! Not reachable by any filter: jota.info, ft.com, wsj.com, haaretz.com, haaretz.co.il and
 ! gauchazh.clicrbs.com.br depend on User-Agent/Referer spoofing. Use the Burlesco userscript
 ! in Tampermonkey for those." \
-  src/paywall
+  cat src/paywall
 
 # filters.txt is kept only so existing subscribers do not break.
 if ! cmp -s "dist/$NAME.txt" filters.txt; then
