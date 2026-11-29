@@ -1,0 +1,11 @@
+# Brazilian sites on domains that do not end in .br. tools/coverage/top_sites.py adds these
+# (and their subdomains) to every .br origin of the top list. One domain per line.
+# From the sites already in src/, plus r7.com and metropoles.com (known Brazilian portals, not yet checked).
+brasil.elpais.com
+exame.com
+globo.com
+metropoles.com
+r7.com
+seudinheiro.com
+tecnoblog.net
+tudocelular.com
