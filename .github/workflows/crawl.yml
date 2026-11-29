@@ -1,0 +1,108 @@
+name: crawl
+
+# Crawls the top Brazilian sites with no lists, with the recommended lists and with the recommended
+# lists plus FiltroBR, then summarizes the difference. Manual only: it makes requests to third-party
+# sites, so it starts on purpose. The report goes to the run summary and to an artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_bucket:
+        description: Highest CrUX rank bucket to crawl (10000 is about 230 sites)
+        default: "10000"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+
+      - name: Install tools
+        run: |
+          pip install -r tools/requirements.txt
+          playwright install --with-deps chromium
+          cargo build --locked --release --manifest-path tools/engine_eval/Cargo.toml
+
+      - name: Upstream lists
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/upstream
+          key: upstream-${{ github.run_id }}
+          restore-keys: upstream-
+
+      - run: python tools/crawl/fetch_lists.py
+
+      - name: Crawl
+        env:
+          MAX_BUCKET: ${{ inputs.max_bucket }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          recommended=lists/adguard-spanish-portuguese.txt,lists/easylist.txt,lists/easyprivacy.txt
+          python tools/crawl/crawl.py --config none= --config "recommended=$recommended" \
+            --config "filtrobr=$recommended,dist/filtrobr.txt" \
+            --max-bucket "$MAX_BUCKET" --shard "$SHARD/4" --out crawl
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: crawl-${{ matrix.shard }}
+          path: crawl
+          retention-days: 7
+
+  report:
+    needs: crawl
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - run: cargo build --locked --release --manifest-path tools/engine_eval/Cargo.toml
+
+      - name: Upstream lists
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/upstream
+          key: upstream-${{ github.run_id }}
+          restore-keys: upstream-
+
+      - run: python tools/crawl/fetch_lists.py
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: crawl-*
+          path: crawl
+          merge-multiple: true
+
+      - name: Summarize
+        run: |
+          python tools/crawl/coverage.py --crawl crawl --reference lists/*.txt --out COVERAGE.md --json coverage.json
+          cat COVERAGE.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-report
+          path: |
+            COVERAGE.md
+            coverage.json
+          retention-days: 90
