@@ -1,0 +1,8 @@
+! === uol.com.br ===
+noticias.uol.com.br##[class^="canal-uol-video__"]
+! FRAGIL
+noticias.uol.com.br##[id^="yt--"]
+www.folha.uol.com.br###top-signup-close
+www.folha.uol.com.br###c-top-signup-inner
+www1.folha.uol.com.br###top-signup-close
+www1.folha.uol.com.br###c-top-signup-inner

@@ -1,0 +1,17 @@
+! === uol.com.br ===
+motor1.uol.com.br,insideevs.uol.com.br##.m1-basic-wrapper.m1-ads-placeholder > .m1-ads-placeholder-grid
+motor1.uol.com.br##[id*="_M1_br_DMPU_dmpu_first_"], [id*="_M1_br_DMPU_dmpu_1_"]
+! FRAGIL
+noticias.uol.com.br##.ZWlWrZbx > div.AOibiaBt:nth-of-type(1)
+www.uol.com.br##.cardAd[class*="cardAd--"][class*="showLabel"]
+www.uol.com.br###uol-play-1190-340-area-1
+www.uol.com.br##.cardProducts.advertisementArea--showLabel
+www.uol.com.br###esporte-e-negocios-1190-390-area-1
+www.uol.com.br###vitrine-shopping-uol
+www.uol.com.br###produtos-7-mods-1190-300-area-1
+! FRAGIL
+www.uol.com.br###m9vmr52a
+! FRAGIL
+www.uol.com.br###m9vmr4zn3fe .cardAd
+! FRAGIL
+www.uol.com.br###mfne933n

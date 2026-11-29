@@ -1,0 +1,2 @@
+! === diarinho.com.br ===
+||diarinho.com.br/wp-admin/admin-ajax.php

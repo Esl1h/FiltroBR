@@ -1,0 +1,4 @@
+! === moneytimes.com.br ===
+www.moneytimes.com.br###ad-slot-inarticle-mobile_2
+! FRAGIL
+www.moneytimes.com.br##div.borderAD.borderAD-mobile:nth-of-type(9)

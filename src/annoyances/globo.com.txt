@@ -1,0 +1,3 @@
+! === globo.com ===
+revistagalileu.globo.com###detecta-adblock
+revistagalileu.globo.com##body:style(overflow: initial !important;)

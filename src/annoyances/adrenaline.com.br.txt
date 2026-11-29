@@ -1,0 +1,5 @@
+! === adrenaline.com.br ===
+www.adrenaline.com.br##.barra-grupos.barra-grupos-azul
+! FRAGIL
+www.adrenaline.com.br##div.barra-grupos:nth-of-type(6)
+www.adrenaline.com.br##.mc-newsletter-block

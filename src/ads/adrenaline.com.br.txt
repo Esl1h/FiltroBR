@@ -1,0 +1,6 @@
+! === adrenaline.com.br ===
+www.adrenaline.com.br##.adr-ps-official > div
+! FRAGIL
+www.adrenaline.com.br##.code-block.code-block-65 > div, .code-block.code-block-66 > div, .code-block.code-block-67 > div
+! FRAGIL
+www.adrenaline.com.br##.section-videos-banner.d-none.d-lg-block.perfmatters-lazy.entered.pmloaded

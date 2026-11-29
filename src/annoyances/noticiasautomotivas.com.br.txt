@@ -1,0 +1,3 @@
+! === noticiasautomotivas.com.br ===
+www.noticiasautomotivas.com.br##.ml-form-align-center
+www.noticiasautomotivas.com.br##[href*="https://news.google.com/publications/CAAiEHMyvWNtUgpkaWzXJ7igMcYqFAgKIhBzMr1jbVIKZGls1ye4oDHG"] > .ezlazyloaded

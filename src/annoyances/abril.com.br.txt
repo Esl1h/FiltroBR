@@ -1,0 +1,6 @@
+! === abril.com.br ===
+quatrorodas.abril.com.br##[id^="abril_widget_assinatura-"]
+quatrorodas.abril.com.br##.noreadme-audima.mobile-assine-ticker__track > span:nth-of-type(1)
+quatrorodas.abril.com.br##.noreadme-audima.mobile-assine-ticker
+quatrorodas.abril.com.br##.google-preferred-source-btn
+quatrorodas.abril.com.br##.mobile-assine.hide-l.on > span

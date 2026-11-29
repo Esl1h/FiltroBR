@@ -1,0 +1,2 @@
+! === jsuol.com.br ===
+||tm.jsuol.com.br/modules/content-gate.js

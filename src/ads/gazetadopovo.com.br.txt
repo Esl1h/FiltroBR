@@ -1,0 +1,17 @@
+! === gazetadopovo.com.br ===
+! Gazeta do Povo uses CSS Modules with a per-deploy hash. The rules below
+! match the module prefix ([class^="..."]) to survive new hashes.
+! Note: "adsFooter" and "AdsFooter" are distinct modules.
+www.gazetadopovo.com.br##[class^="adsFooter-module-scss-module__"], [class^="AdsFooter-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="adMobile-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="topBannerAd-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="AdBanner-module-scss-module__"]
+www.gazetadopovo.com.br##[id^="position_"]
+www.gazetadopovo.com.br##[class^="homeAdSlot-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="adBanner-module-scss-module__"]
+www.gazetadopovo.com.br##[id^="d-pos-"]
+www.gazetadopovo.com.br##[class^="outbrain-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="adSidebar-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="adDesktop-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="tudoSobreTagLayout-module-scss-module__"][class$="__publicidade"]
+www.gazetadopovo.com.br###native

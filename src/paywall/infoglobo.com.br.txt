@@ -1,0 +1,4 @@
+! === infoglobo.com.br ===
+||static.infoglobo.com.br/paywall/register-piano/*/scripts/nova-tela-register.js
+||static.infoglobo.com.br/paywall/js/tiny.js
+||ogjs.infoglobo.com.br/*/js/controla-acesso-aux.js

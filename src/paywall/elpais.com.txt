@@ -1,0 +1,2 @@
+! === elpais.com ===
+||brasil.elpais.com/pf/resources/dist/js/article.js*

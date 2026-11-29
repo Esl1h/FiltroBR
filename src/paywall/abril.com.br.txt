@@ -1,0 +1,4 @@
+! === abril.com.br ===
+||abril.com.br/wp-content/plugins/abril-plugins/abril-paywall/js/paywall.js*
+! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
+abril.com.br##+js(user-antipaywall.js)

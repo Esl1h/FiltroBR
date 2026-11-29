@@ -1,0 +1,2 @@
+! === cworks.cloud ===
+||correio-static.cworks.cloud/vendor/bower_components/paywall.js/paywall.js

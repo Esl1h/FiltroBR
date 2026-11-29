@@ -1,0 +1,4 @@
+! === tudocelular.com ===
+www.tudocelular.com##[src*="/new_files/ajax/bf_new.php"]
+! FRAGIL
+www.tudocelular.com###main_container > div:nth-of-type(4)

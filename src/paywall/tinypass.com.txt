@@ -1,0 +1,4 @@
+! === tinypass.com ===
+||cdn.tinypass.com/api/tinypass.min.js^
+||api.tinypass.com^
+||dashboard.tinypass.com/xbuilder/experience/load*

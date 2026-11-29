@@ -1,0 +1,2 @@
+! === exame.com ===
+||exame.com/wp-content/themes/exame-new/js/pywll.js

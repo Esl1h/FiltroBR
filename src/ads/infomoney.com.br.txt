@@ -1,0 +1,5 @@
+! === infomoney.com.br ===
+! FRAGIL
+www.infomoney.com.br##.bg-wl-neutral-100.max-w-9xl.w-screen[class*="h-\["]
+www.infomoney.com.br###Native-1 .flex.gap-4, #Native-2 .flex.gap-4
+www.infomoney.com.br###SUPER-1 > div, #SUPER-2 > div, #SUPER-3 > div

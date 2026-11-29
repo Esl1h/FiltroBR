@@ -1,0 +1,4 @@
+! === correiodopovo.com.br ===
+correiodopovo.com.br##[id^="pwm"] > div
+correiodopovo.com.br##[id^="pwm"] > iframe
+correiodopovo.com.br##body:style(overflow: initial !important;)

@@ -1,0 +1,4 @@
+! === em.com.br ===
+em.com.br##.news-blocked
+em.com.br##.news-blocked-no-scroll:style(overflow: auto !important; width: auto !important; position: unset !important;)
+em.com.br##div[itemprop="articleBody"]:style(height: auto !important;)

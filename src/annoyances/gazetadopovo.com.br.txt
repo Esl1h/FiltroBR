@@ -1,0 +1,4 @@
+! === gazetadopovo.com.br ===
+www.gazetadopovo.com.br##[class^="newsOnSmartphone-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="widgetNewsChannel-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="ButtonWhatsAppNews-module-scss-module__"]

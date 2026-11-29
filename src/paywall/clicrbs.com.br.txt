@@ -1,0 +1,2 @@
+! === clicrbs.com.br ===
+||gauchazh.clicrbs.com.br/static/signwall.*.min.js

@@ -1,0 +1,4 @@
+! === receiteria.com.br ===
+www.receiteria.com.br###banner-300x250-area
+! FRAGIL
+www.receiteria.com.br##div.adpost:nth-of-type(6)

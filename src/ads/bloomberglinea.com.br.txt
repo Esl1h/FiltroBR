@@ -1,0 +1,5 @@
+! === bloomberglinea.com.br ===
+www.bloomberglinea.com.br##[id^="arcad-feature-"]
+www.bloomberglinea.com.br##.p-2.block.video-size-320x180
+! FRAGIL
+www.bloomberglinea.com.br###lazy_81337 .flex-chain .mb-4

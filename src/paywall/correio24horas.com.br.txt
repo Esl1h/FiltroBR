@@ -1,0 +1,3 @@
+! === correio24horas.com.br ===
+! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
+correio24horas.com.br##+js(user-antipaywall.js)

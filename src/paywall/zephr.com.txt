@@ -1,0 +1,2 @@
+! === zephr.com ===
+||zephr.com/zephr-browser/*/zephr-browser.umd.js

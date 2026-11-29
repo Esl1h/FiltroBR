@@ -1,0 +1,2 @@
+! === tecnoblog.net ===
+tecnoblog.net##.tb-single-tecnochat, .tb-newsletter, .tb_widget_yt

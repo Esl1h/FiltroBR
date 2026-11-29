@@ -1,0 +1,3 @@
+! === seudinheiro.com ===
+seudinheiro.com###premium-paywall
+seudinheiro.com##body:style(overflow: initial !important;)

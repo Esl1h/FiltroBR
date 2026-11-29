@@ -1,0 +1,3 @@
+! === bloomberglinea.com.br ===
+www.bloomberglinea.com.br##[id^="offer_"]
+www.bloomberglinea.com.br##.piano-newsletter, .piano-newsletter-container
