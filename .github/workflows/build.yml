@@ -1,0 +1,116 @@
+name: build
+
+# Rebuilds dist/ after a source change, commits it as the bot, tags a release and
+# purges the CDN. Commits pushed with GITHUB_TOKEN do not start other workflows, and
+# build.sh leaves dist/ untouched when the rule body did not change, so this cannot loop.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/**
+      - scripts/build.sh
+      - scripts/domains.sh
+      - tools/adguard/**
+      - .github/workflows/build.yml
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Cut a release from the current main even if dist/ did not change
+        type: boolean
+        default: false
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # The job pushes to main: never run it for another ref (workflow_dispatch can pick one).
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      # Full history: domains.sh takes the RPZ serial from git, and the release tag counts existing tags.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/adguard/package-lock.json
+
+      - run: npm ci --prefix tools/adguard
+
+      - run: scripts/build.sh
+
+      - name: Commit dist/
+        id: commit
+        run: |
+          git add -A dist filters.txt
+          if git diff --cached --quiet; then
+            echo 'dist/ is already up to date'
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'build: update lists'
+          git push origin HEAD:main
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+
+      - name: Release
+        if: steps.commit.outputs.changed == 'true' || inputs.release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export LC_ALL=C
+          today=$(date -u +%Y.%m.%d)
+          last=$(git tag -l "v$today.*" | sed "s/^v$today\.//" | sort -n | tail -1)
+          tag="v$today.$(( ${last:-0} + 1 ))"
+          mkdir release
+          cp dist/*.txt release/
+          if [ -d dist/domains ]; then cp dist/domains/* release/; fi
+          (cd release && sha256sum -- * > ../SHA256SUMS)
+          gh release create "$tag" release/* SHA256SUMS \
+            --target "$(git rev-parse HEAD)" --title "$tag" --generate-notes
+
+      # Branch URLs stay cached for up to 12 hours. Whether this endpoint purges a branch
+      # is not confirmed (docs/OPEN-QUESTIONS.md), so the response is logged and a failure only warns.
+      - name: Purge jsDelivr
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          for f in dist/*.txt filters.txt; do
+            code=$(curl -sS --max-time 20 -o purge.out -w '%{http_code}' "https://purge.jsdelivr.net/gh/$REPO@main/$f") || code=000
+            echo "$f: HTTP $code"
+            cat purge.out 2>/dev/null || true
+            echo
+            if [ "$code" != 200 ]; then echo "::warning::jsDelivr purge returned HTTP $code for $f"; fi
+          done
+
+  # Off by default: runs only once the repository variable CODEBERG_REPO (owner/name) is set
+  # and the secret CODEBERG_TOKEN holds a Codeberg token. Not tested.
+  mirror:
+    needs: build
+    if: vars.CODEBERG_REPO != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Push main and tags
+        env:
+          CODEBERG_REPO: ${{ vars.CODEBERG_REPO }}
+          CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
+        run: git push "https://${CODEBERG_REPO%%/*}:${CODEBERG_TOKEN}@codeberg.org/${CODEBERG_REPO}.git" HEAD:refs/heads/main --tags
