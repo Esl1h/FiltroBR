@@ -66,7 +66,9 @@ Fase 4, qualidade. Decisões e o que ficou sem verificar:
 - IDs da AdGuard confirmados pelo título da lista: 9 Spanish/Portuguese, 2 Base + EasyList, 3 Tracking Protection, 14 Annoyances.
 - `tools/dedupe.py` só acha cópia exata depois de normalizar; uma regra genérica upstream que cubra a nossa passa despercebida. Resultado de 2026-11-29: 0 de 122 regras iguais às das 11 listas upstream (com controle positivo, regras reais da AdGuard foram achadas).
 - `scripts/live-domains.sh` é sequencial e, no modo PR, só compara domínios ASCII. Sem domínios em `src/network`, o modo PR foi verificado num clone com commits de teste, não por teste automático.
-- `check.yml` foi simulado passo a passo num clone limpo, mas ainda não rodou no GitHub.
+- `check.yml` rodou no GitHub em 2026-11-29 na branch `feat/quality-checks`: verde em 1m12s. Uma branch descartável com a regra `abril.com.br##.ads[` falhou no AGLint, dentro do passo "Tests", com arquivo, linha e coluna. A mesma regra também é rejeitada pelo `compile_check` (testado só localmente, porque o AGLint para o job antes).
+- No CI, `named-checkzone` e `dnsmasq` não estão instalados, então `tests/domains.sh` pula a validação do RPZ e do dnsmasq (só roda na máquina do mantenedor).
+- Dependabot, alerta 1 (high): `zod` 3.24.4, dependência transitiva de `@adguard/agtree` 4.4.0 e `@adguard/aglint` 3.0.3 (resumo: pode esgotar memória ao validar coleções grandes). A versão corrigida é a 4.6.6 e os dois pacotes já estão na última versão. Roda só no build e no CI, sobre texto do próprio repositório. Não forcei `overrides` para zod 4, porque pode quebrar o conversor. Reavaliar quando a AdGuard publicar versão nova.
 
 Fase 5, distribuição:
 - Se o Brave segue o redirect do raw do GitHub após o rename. Em 2026-11-29 o `curl -sIL` da URL antiga (`Brave-Filters-and-Scriptlets/main/filters.txt`) respondeu 200; falta testar no Brave.

@@ -50,7 +50,6 @@ Para as outras listas, troque `filtrobr.txt` por `filtrobr-ads.txt`, `filtrobr-a
 Estes itens estão no plano do projeto, mas não foram entregues. Este README só afirma o que já funciona.
 
 - Saídas de DNS (NextDNS, AdGuard Home, Pi-hole, hosts e outras). O gerador existe (`scripts/domains.sh`), mas ainda não há domínios em `src/network`, então `dist/domains/` não é publicado.
-- Verificação automática no GitHub Actions. O workflow `check.yml` está escrito e cada checagem roda localmente, mas ainda não houve uma execução no GitHub.
 - Métrica pública de cobertura.
 
 ### Quem assinava o `filters.txt`
@@ -61,7 +60,7 @@ O `filters.txt` na raiz continua existindo, idêntico a `dist/filtrobr.txt`, por
 
 Veja a [política de conteúdo](docs/POLICY.md) antes de propor uma regra. Anúncio não bloqueado, falso positivo ou paywall: abra uma [issue](https://github.com/Esl1h/FiltroBR/issues) com a URL, o navegador e as listas ativas.
 
-Para gerar as listas localmente: `npm ci --prefix tools/adguard && scripts/build.sh`. As checagens do `check.yml` rodam assim:
+Para gerar as listas localmente: `npm ci --prefix tools/adguard && scripts/build.sh`. O `check.yml` roda as checagens abaixo em todo pull request e push; para rodá-las na sua máquina:
 
 ```
 scripts/lint.sh main
@@ -90,6 +89,6 @@ It complements, and does not replace, AdGuard Spanish/Portuguese (shown in Brave
 
 Subscribe with `https://cdn.jsdelivr.net/gh/Esl1h/FiltroBR@main/dist/filtrobr.txt` (mirror: `https://raw.githubusercontent.com/Esl1h/FiltroBR/main/dist/filtrobr.txt`). In Brave, add it under `brave://settings/shields/filters`; in uBlock Origin, use "Import..." in the "Filter lists" tab.
 
-The DNS formats (the generator exists, but `src/network` holds no domains yet), automated engine and duplicate checks, and a coverage metric are planned but not delivered yet. Existing subscribers of `filters.txt` keep working for at least 6 months; it mirrors the main list only.
+The DNS formats (the generator exists, but `src/network` holds no domains yet) and a coverage metric are planned but not delivered yet. A GitHub Actions workflow checks every pull request: rule policy, parser compile check, scriptlet names, upstream duplicates and dead domains. Existing subscribers of `filters.txt` keep working for at least 6 months; it mirrors the main list only.
 
 Read the [content policy](docs/POLICY.md) before proposing a rule. Rules are CC0 1.0; build scripts are MIT.
