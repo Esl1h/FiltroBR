@@ -1,0 +1,59 @@
+name: Anúncio não bloqueado
+description: Um anúncio, banner ou modal aparece mesmo com o FiltroBR e as listas recomendadas ativas.
+title: "[anúncio] "
+labels: ["anuncio"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Endereço da página
+      description: A página exata onde o anúncio aparece, não só a home do site.
+      placeholder: https://exemplo.com.br/noticia/titulo-da-materia
+    validations:
+      required: true
+  - type: dropdown
+    id: cliente
+    attributes:
+      label: Cliente
+      options:
+        - Brave Shields
+        - uBlock Origin (Firefox)
+        - uBlock Origin (Chrome ou Edge)
+        - AdGuard
+        - NextDNS ou outro DNS
+        - Outro
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do cliente
+      description: Em `brave://version` no Brave, ou na aba "Sobre" do uBlock Origin.
+      placeholder: Brave 1.80.x
+    validations:
+      required: true
+  - type: textarea
+    id: listas
+    attributes:
+      label: Listas ativas
+      description: Todas as listas e filtros ligados, incluindo qual lista do FiltroBR você assinou.
+      placeholder: |
+        - FiltroBR (filtrobr.txt)
+        - Spanish and Portuguese website ad blocker
+        - EasyList
+    validations:
+      required: true
+  - type: textarea
+    id: print
+    attributes:
+      label: Print
+      description: Arraste a imagem para cá. Mostre o anúncio na página inteira, não só o recorte.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos
+      description: O que você fez até o anúncio aparecer e o que esperava ver. Se o anúncio só aparece depois de rolar ou de um tempo, diga.
+    validations:
+      required: true
