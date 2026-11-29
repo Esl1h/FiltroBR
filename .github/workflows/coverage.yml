@@ -1,0 +1,58 @@
+name: coverage
+
+# Monthly refresh of data/top-sites-br.csv from the public CrUX list. It opens a pull request
+# and never merges it. CrUX publishes on the second Tuesday, which is never after the 14th.
+
+on:
+  schedule:
+    - cron: "0 6 16 * *"
+  workflow_dispatch:
+
+concurrency:
+  group: coverage
+  cancel-in-progress: false
+
+jobs:
+  top-sites:
+    # The job pushes a branch: never run it for another ref (workflow_dispatch can pick one).
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Refresh data/
+        id: refresh
+        run: echo "summary=$(python tools/coverage/top_sites.py)" >> "$GITHUB_OUTPUT"
+
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY: ${{ steps.refresh.outputs.summary }}
+        run: |
+          if [ -z "$(git status --porcelain data)" ]; then
+            echo 'data/ is already up to date'
+            exit 0
+          fi
+          branch="data/top-sites-$(date -u +%Y%m)"
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            echo "::warning::$branch already exists: merge or delete it, then run this again"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git add data
+          git commit -m 'chore: refresh top sites list'
+          git push origin "$branch"
+          # Needs "Allow GitHub Actions to create and approve pull requests" in the repository
+          # settings; without it this step fails, and the branch above is already pushed.
+          gh pr create --base main --head "$branch" --title "Refresh top sites list ($(date -u +%Y-%m))" \
+            --body "$SUMMARY. Source: the public CrUX global list, filtered by .br and data/br-brands.txt. Review data/protected-suggestions.txt by hand before copying anything to protected-domains.txt."
