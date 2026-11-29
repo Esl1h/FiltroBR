@@ -27,6 +27,7 @@ def fetch(url: str, cache_dir: Path) -> str:
             etag = resp.headers.get("ETag")
     except urllib.error.HTTPError as err:
         if err.code == 304:
+            err.close()
             return body_path.read_text(encoding="utf-8", errors="replace")
         raise
 
