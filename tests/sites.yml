@@ -1,0 +1,51 @@
+# Rules ported from user-antipaywall.js (8b06792). check-dist.sh requires every
+# rule below to be in dist/filtrobr-paywall.txt. status "unverified" means nothing
+# was run in a browser; the crawler (phase 7) adds a real article URL per site and
+# flips it to "verified".
+- domain: crusoe.com.br
+  status: unverified
+  old_behavior: set cookie crs_subscriber=1
+  rules:
+    - 'crusoe.com.br##+js(set-cookie, crs_subscriber, 1)'
+
+- domain: folha.uol.com.br
+  status: unverified
+  old_behavior: fake paywall.folha.uol.com.br/wall.json as paywall off; now blocked at the network
+  rules:
+    - '||paywall.folha.uol.com.br^'
+    - '@@||paywall.folha.uol.com.br/status.php^'
+
+- domain: estadao.com.br
+  status: unverified
+  old_behavior: define window.pwz as a no-op function
+  rules:
+    - 'estadao.com.br##+js(set-constant, pwz, noopFunc)'
+
+- domain: abril.com.br
+  status: unverified
+  old_behavior: after 10s drop body.disabledByPaywall and remove the Piano offer
+  rules:
+    - 'abril.com.br##+js(remove-class, disabledByPaywall, body, stay)'
+    - 'abril.com.br##.piano-offer-overlay'
+    - 'abril.com.br###piano_offer'
+
+- domain: correio24horas.com.br
+  status: unverified
+  old_behavior: remove paywall elements, strip class from blocked ones, unlock article height
+  rules:
+    - 'correio24horas.com.br##[class^="paywall"]'
+    - 'correio24horas.com.br##[id^="paywall"]'
+    - 'correio24horas.com.br##+js(remove-attr, class, [class^=blocked], stay)'
+    - 'correio24horas.com.br##.noticias-single__content__text:style(height: auto !important)'
+
+- domain: diariodaregiao.com.br
+  status: partial
+  old_behavior: show .noticia-texto and hide the first .conteudo > .row; only the first part is ported
+  rules:
+    - 'diariodaregiao.com.br##.noticia-texto:style(display: block !important)'
+
+- domain: diariopopular.com.br
+  status: unverified
+  old_behavior: erase every cookie
+  rules:
+    - 'diariopopular.com.br##+js(remove-cookie)'
