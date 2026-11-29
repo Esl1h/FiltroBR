@@ -1,0 +1,10 @@
+! === site ===
+! 2026-11-29 https://example.com/page
+example.com##.with-evidence
+! FRAGIL
+example.com##.fragile:nth-of-type(2)
+example.com##.unlock:style(overflow: auto !important; height: auto !important)
+||tracker.example.net^
+@@||allowed.gov.br^
+
+example.com##.without-evidence

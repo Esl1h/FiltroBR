@@ -1,0 +1,12 @@
+! === bad ===
+  example.com##.leading
+##.generic
+example.com##.dup
+example.com##.dup
+example.com###footer
+example.com##nav.menu
+example.com##.a:style(color: red)
+example.com##.b:style(overflow: auto !important; background: none)
+gov.br##.banner
+||evil.gov.br^
+@@||allowed.gov.br^
