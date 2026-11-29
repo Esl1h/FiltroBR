@@ -1,0 +1,4 @@
+! === fixture ===
+gov.br
+bb.com.br
+secure.corp.example

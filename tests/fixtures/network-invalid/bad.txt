@@ -1,0 +1,3 @@
+! === fixture ===
+||ok.example.com^
+||not_valid!.example^

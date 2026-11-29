@@ -1,0 +1,13 @@
+! === fixture ===
+||Ads.Example.com^
+||ads.example.com^
+||tracker.example.net.^
+||exemplo.com.br^$third-party
+||path.example.org/banner^
+@@||allowed.example.com^
+||bb.com.br^
+||login.bb.com.br^
+||evil.gov.br^
+||corp.example^
+||bücher.example^
+||xn--bcher-kva.example^
