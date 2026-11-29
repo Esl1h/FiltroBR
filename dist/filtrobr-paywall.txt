@@ -4,10 +4,10 @@
 ! Homepage: https://github.com/Esl1h/FiltroBR
 ! Support: https://github.com/Esl1h/FiltroBR/issues
 ! License: https://github.com/Esl1h/FiltroBR/blob/main/LICENSE
-! Version: 2026.11.29.1
-! Last modified: Sun, 29 Nov 2026 04:35:01 +0000
+! Version: 2026.11.29.2
+! Last modified: Sun, 29 Nov 2026 12:01:10 +0000
 ! Expires: 1 day
-! Entries: 42
+! Entries: 46
 ! Credits: ported from the Burlesco userscript, https://github.com/burlesco/userscript
 ! Not reachable by any filter: jota.info, ft.com, wsj.com, haaretz.com, haaretz.co.il and
 ! gauchazh.clicrbs.com.br depend on User-Agent/Referer spoofing. Use the Burlesco userscript
@@ -15,8 +15,10 @@
 
 ! === abril.com.br ===
 ||abril.com.br/wp-content/plugins/abril-plugins/abril-paywall/js/paywall.js*
-! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
-abril.com.br##+js(user-antipaywall.js)
+! ported from user-antipaywall.js (8b06792), not yet tested in a browser
+abril.com.br##+js(remove-class, disabledByPaywall, body, stay)
+abril.com.br##.piano-offer-overlay
+abril.com.br###piano_offer
 
 ! === arcpublishing.com ===
 ||prisa-el-pais-brasil-prod.cdn.arcpublishing.com/arc/subs/p.js
@@ -25,8 +27,11 @@ abril.com.br##+js(user-antipaywall.js)
 ||gauchazh.clicrbs.com.br/static/signwall.*.min.js
 
 ! === correio24horas.com.br ===
-! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
-correio24horas.com.br##+js(user-antipaywall.js)
+! ported from user-antipaywall.js (8b06792), not yet tested in a browser
+correio24horas.com.br##[class^="paywall"]
+correio24horas.com.br##[id^="paywall"]
+correio24horas.com.br##+js(remove-attr, class, [class^=blocked], stay)
+correio24horas.com.br##.noticias-single__content__text:style(height: auto !important)
 
 ! === correiodopovo.com.br ===
 correiodopovo.com.br##[id^="pwm"] > div
@@ -36,8 +41,8 @@ correiodopovo.com.br##body:style(overflow: initial !important;)
 ! === crusoe.com.br ===
 crusoe.com.br##.adwall-content
 crusoe.com.br###al-adwall-ui
-! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
-crusoe.com.br##+js(user-antipaywall.js)
+! ported from user-antipaywall.js (8b06792), not yet tested in a browser
+crusoe.com.br##+js(set-cookie, crs_subscriber, 1)
 
 ! === cworks.cloud ===
 ||correio-static.cworks.cloud/vendor/bower_components/paywall.js/paywall.js
@@ -46,12 +51,12 @@ crusoe.com.br##+js(user-antipaywall.js)
 ||diarinho.com.br/wp-admin/admin-ajax.php
 
 ! === diariodaregiao.com.br ===
-! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
-diariodaregiao.com.br##+js(user-antipaywall.js)
+! ported from user-antipaywall.js (8b06792), not yet tested in a browser
+diariodaregiao.com.br##.noticia-texto:style(display: block !important)
 
 ! === diariopopular.com.br ===
-! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
-diariopopular.com.br##+js(user-antipaywall.js)
+! ported from user-antipaywall.js (8b06792), not yet tested in a browser
+diariopopular.com.br##+js(remove-cookie)
 
 ! === elpais.com ===
 ||brasil.elpais.com/pf/resources/dist/js/article.js*
@@ -62,8 +67,8 @@ em.com.br##.news-blocked-no-scroll:style(overflow: auto !important; width: auto 
 em.com.br##div[itemprop="articleBody"]:style(height: auto !important;)
 
 ! === estadao.com.br ===
-! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
-estadao.com.br##+js(user-antipaywall.js)
+! ported from user-antipaywall.js (8b06792), not yet tested in a browser
+estadao.com.br##+js(set-constant, pwz, noopFunc)
 
 ! === exame.com ===
 ||exame.com/wp-content/themes/exame-new/js/pywll.js
@@ -108,8 +113,6 @@ www1.folha.uol.com.br###paywall-flutuante
 ||paywall.folha.uol.com.br^
 @@||paywall.folha.uol.com.br/status.php^
 ||static.folha.uol.com.br/paywall/*
-! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
-folha.uol.com.br##+js(user-antipaywall.js)
 
 ! === zephr.com ===
 ||zephr.com/zephr-browser/*/zephr-browser.umd.js
