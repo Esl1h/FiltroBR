@@ -1,0 +1,115 @@
+[Adblock Plus 2.0]
+! Title: FiltroBR: anti-paywall
+! Description: Anti-paywall opcional, para uso pessoal, em sites brasileiros. Fica fora da lista principal de propósito.
+! Homepage: https://github.com/Esl1h/FiltroBR
+! Support: https://github.com/Esl1h/FiltroBR/issues
+! License: https://github.com/Esl1h/FiltroBR/blob/main/LICENSE
+! Version: 2026.11.29.1
+! Last modified: Sun, 29 Nov 2026 04:35:01 +0000
+! Expires: 1 day
+! Entries: 42
+! Credits: ported from the Burlesco userscript, https://github.com/burlesco/userscript
+! Not reachable by any filter: jota.info, ft.com, wsj.com, haaretz.com, haaretz.co.il and
+! gauchazh.clicrbs.com.br depend on User-Agent/Referer spoofing. Use the Burlesco userscript
+! in Tampermonkey for those.
+
+! === abril.com.br ===
+||abril.com.br/wp-content/plugins/abril-plugins/abril-paywall/js/paywall.js*
+! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
+abril.com.br##+js(user-antipaywall.js)
+
+! === arcpublishing.com ===
+||prisa-el-pais-brasil-prod.cdn.arcpublishing.com/arc/subs/p.js
+
+! === clicrbs.com.br ===
+||gauchazh.clicrbs.com.br/static/signwall.*.min.js
+
+! === correio24horas.com.br ===
+! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
+correio24horas.com.br##+js(user-antipaywall.js)
+
+! === correiodopovo.com.br ===
+correiodopovo.com.br##[id^="pwm"] > div
+correiodopovo.com.br##[id^="pwm"] > iframe
+correiodopovo.com.br##body:style(overflow: initial !important;)
+
+! === crusoe.com.br ===
+crusoe.com.br##.adwall-content
+crusoe.com.br###al-adwall-ui
+! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
+crusoe.com.br##+js(user-antipaywall.js)
+
+! === cworks.cloud ===
+||correio-static.cworks.cloud/vendor/bower_components/paywall.js/paywall.js
+
+! === diarinho.com.br ===
+||diarinho.com.br/wp-admin/admin-ajax.php
+
+! === diariodaregiao.com.br ===
+! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
+diariodaregiao.com.br##+js(user-antipaywall.js)
+
+! === diariopopular.com.br ===
+! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
+diariopopular.com.br##+js(user-antipaywall.js)
+
+! === elpais.com ===
+||brasil.elpais.com/pf/resources/dist/js/article.js*
+
+! === em.com.br ===
+em.com.br##.news-blocked
+em.com.br##.news-blocked-no-scroll:style(overflow: auto !important; width: auto !important; position: unset !important;)
+em.com.br##div[itemprop="articleBody"]:style(height: auto !important;)
+
+! === estadao.com.br ===
+! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
+estadao.com.br##+js(user-antipaywall.js)
+
+! === exame.com ===
+||exame.com/wp-content/themes/exame-new/js/pywll.js
+
+! === fivewall.com.br ===
+||fivewall.com.br^
+
+! === folhadelondrina.com.br ===
+||folhadelondrina.com.br/login.php*
+
+! === gazetadopovo.com.br ===
+www.gazetadopovo.com.br###pianoContentPrimary
+
+! === infoglobo.com.br ===
+||static.infoglobo.com.br/paywall/register-piano/*/scripts/nova-tela-register.js
+||static.infoglobo.com.br/paywall/js/tiny.js
+||ogjs.infoglobo.com.br/*/js/controla-acesso-aux.js
+
+! === jsuol.com.br ===
+||tm.jsuol.com.br/modules/content-gate.js
+
+! === netdeal.com.br ===
+||netdeal.com.br^
+
+! === nsctotal.com.br ===
+||paywall.nsctotal.com.br/behaviors
+
+! === rac.com.br ===
+||correio.rac.com.br/includes/js/novo_cp/fivewall.js*
+
+! === seudinheiro.com ===
+seudinheiro.com###premium-paywall
+seudinheiro.com##body:style(overflow: initial !important;)
+
+! === tinypass.com ===
+||cdn.tinypass.com/api/tinypass.min.js^
+||api.tinypass.com^
+||dashboard.tinypass.com/xbuilder/experience/load*
+
+! === uol.com.br ===
+www1.folha.uol.com.br###paywall-flutuante
+||paywall.folha.uol.com.br^
+@@||paywall.folha.uol.com.br/status.php^
+||static.folha.uol.com.br/paywall/*
+! TODO(phase 2): replace with a standard scriptlet; user-* scriptlets are local to one browser
+folha.uol.com.br##+js(user-antipaywall.js)
+
+! === zephr.com ===
+||zephr.com/zephr-browser/*/zephr-browser.umd.js

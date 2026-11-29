@@ -1,0 +1,95 @@
+[Adblock Plus 2.0]
+! Title: FiltroBR: anúncios
+! Description: Somente anúncios em sites usados por brasileiros.
+! Homepage: https://github.com/Esl1h/FiltroBR
+! Support: https://github.com/Esl1h/FiltroBR/issues
+! License: https://github.com/Esl1h/FiltroBR/blob/main/LICENSE
+! Version: 2026.11.29.1
+! Last modified: Sun, 29 Nov 2026 04:35:01 +0000
+! Expires: 1 day
+! Entries: 46
+
+! === abril.com.br ===
+quatrorodas.abril.com.br##.ads.after-text.noreadme-audima
+quatrorodas.abril.com.br###anchorToggle
+
+! === adrenaline.com.br ===
+www.adrenaline.com.br##.adr-ps-official > div
+! FRAGIL
+www.adrenaline.com.br##.code-block.code-block-65 > div, .code-block.code-block-66 > div, .code-block.code-block-67 > div
+! FRAGIL
+www.adrenaline.com.br##.section-videos-banner.d-none.d-lg-block.perfmatters-lazy.entered.pmloaded
+
+! === bloomberglinea.com.br ===
+www.bloomberglinea.com.br##[id^="arcad-feature-"]
+www.bloomberglinea.com.br##.p-2.block.video-size-320x180
+! FRAGIL
+www.bloomberglinea.com.br###lazy_81337 .flex-chain .mb-4
+
+! === gazetadopovo.com.br ===
+! Gazeta do Povo uses CSS Modules with a per-deploy hash. The rules below
+! match the module prefix ([class^="..."]) to survive new hashes.
+! Note: "adsFooter" and "AdsFooter" are distinct modules.
+www.gazetadopovo.com.br##[class^="adsFooter-module-scss-module__"], [class^="AdsFooter-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="adMobile-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="topBannerAd-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="AdBanner-module-scss-module__"]
+www.gazetadopovo.com.br##[id^="position_"]
+www.gazetadopovo.com.br##[class^="homeAdSlot-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="adBanner-module-scss-module__"]
+www.gazetadopovo.com.br##[id^="d-pos-"]
+www.gazetadopovo.com.br##[class^="outbrain-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="adSidebar-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="adDesktop-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="tudoSobreTagLayout-module-scss-module__"][class$="__publicidade"]
+www.gazetadopovo.com.br###native
+
+! === infomoney.com.br ===
+! FRAGIL
+www.infomoney.com.br##.bg-wl-neutral-100.max-w-9xl.w-screen[class*="h-\["]
+www.infomoney.com.br###Native-1 .flex.gap-4, #Native-2 .flex.gap-4
+www.infomoney.com.br###SUPER-1 > div, #SUPER-2 > div, #SUPER-3 > div
+
+! === moneytimes.com.br ===
+www.moneytimes.com.br###ad-slot-inarticle-mobile_2
+! FRAGIL
+www.moneytimes.com.br##div.borderAD.borderAD-mobile:nth-of-type(9)
+
+! === receiteria.com.br ===
+www.receiteria.com.br###banner-300x250-area
+! FRAGIL
+www.receiteria.com.br##div.adpost:nth-of-type(6)
+
+! === reclameaqui.com.br ===
+! FRAGIL
+www.reclameaqui.com.br##.sc-nvfyvf-2.jlzgwY > div:nth-of-type(1) > div:nth-of-type(1)
+
+! === tecnoblog.net ===
+tecnoblog.net###sidebanner_single, #ad-side-small-1, #ad-side-small-2
+tecnoblog.net###fullbanner-container
+
+! === tudocelular.com ===
+www.tudocelular.com##[src*="/new_files/ajax/bf_new.php"]
+! FRAGIL
+www.tudocelular.com###main_container > div:nth-of-type(4)
+
+! === uol.com.br ===
+motor1.uol.com.br,insideevs.uol.com.br##.m1-basic-wrapper.m1-ads-placeholder > .m1-ads-placeholder-grid
+motor1.uol.com.br##[id*="_M1_br_DMPU_dmpu_first_"], [id*="_M1_br_DMPU_dmpu_1_"]
+! FRAGIL
+noticias.uol.com.br##.ZWlWrZbx > div.AOibiaBt:nth-of-type(1)
+www.uol.com.br##.cardAd[class*="cardAd--"][class*="showLabel"]
+www.uol.com.br###uol-play-1190-340-area-1
+www.uol.com.br##.cardProducts.advertisementArea--showLabel
+www.uol.com.br###esporte-e-negocios-1190-390-area-1
+www.uol.com.br###vitrine-shopping-uol
+www.uol.com.br###produtos-7-mods-1190-300-area-1
+! FRAGIL
+www.uol.com.br###m9vmr52a
+! FRAGIL
+www.uol.com.br###m9vmr4zn3fe .cardAd
+! FRAGIL
+www.uol.com.br###mfne933n
+
+! === webmotors.com.br ===
+www.webmotors.com.br###ad-search-result-05

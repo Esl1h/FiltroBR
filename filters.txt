@@ -1,169 +1,82 @@
-! Title: Esli's Brave Filters
-! Description: Cosmetic filters and redirect scriptlets for annoying UI on Wikipedia, Wikiwand, Ultimate Guitar, Songsterr, TheOldReader and Brazilian news/auto sites
-! Homepage: https://github.com/Esl1h/Brave-Filters-and-Scriptlets
-! License: https://github.com/Esl1h/Brave-Filters-and-Scriptlets/blob/main/LICENSE
-! Version: 2026.10.19
-! Last modified: 2026-10-19
-! Expires: 4 days
-!
-! Related read: https://esli.blog/posts/como-fugir-das-propaganda-na-internet/
+[Adblock Plus 2.0]
+! Title: FiltroBR
+! Description: Anúncios e incômodos em sites usados por brasileiros. Complementa a AdGuard Espanhol/Português, a EasyList e o uBlock filters.
+! Homepage: https://github.com/Esl1h/FiltroBR
+! Support: https://github.com/Esl1h/FiltroBR/issues
+! License: https://github.com/Esl1h/FiltroBR/blob/main/LICENSE
+! Version: 2026.11.29.1
+! Last modified: Sun, 29 Nov 2026 04:35:01 +0000
+! Expires: 1 day
+! Entries: 76
 
-! ultimate-guitar.com
-ultimate-guitar.com##.SiteWidePermanentBlock
-ultimate-guitar.com##[class^="APx"]
-ultimate-guitar.com##[class^="j6n"]
-ultimate-guitar.com##[class^="Es6Zq"][class^="ipj9n"]
-
-! Songsterr
-www.songsterr.com##[src*="/media/plus-showroom-panel-"]
-www.songsterr.com##.Cuqdk
-
-! theoldreader.com
-theoldreader.com###tor-ad-wrapper
-theoldreader.com##.banner-inner
-theoldreader.com###in-feed-ad
-theoldreader.com###tor-in-feed-ad-container
-theoldreader.com###banner_container
-theoldreader.com##[id^="in-feed-ad-container"]
-
-! === Wikiwand ===
-www.wikiwand.com##[class^="intro_footer__"], [class^="intro_header__"], [class^="intro_content__"], [class^="intro_wrapper__"]
-www.wikiwand.com##[class^="extensions_wrapper__"]
-www.wikiwand.com##[class*="wrapper_wrapper__"]:is([class*="wrapper_side__"], [class*="wrapper_atf__"], [class*="wrapper_incontent__"], [class*="wrapper_ob__"])
-www.wikiwand.com##[class*="minimized_wrapper__"].minimized-ai
-www.wikiwand.com##[class^="navbar_actions__"]
-www.wikiwand.com##.wrapper_wrapper__jj00U.wrapper_footer__XQqx4, .wrapper_wrapper__jj00U.wrapper_footer__XQqx4 > .wrapper_container__51TyV
-www.wikiwand.com##.footer_wrapper__eMIDC
-www.wikiwand.com###ww-content > div.wrapper_wrapper__jj00U.wrapper_box__eMVrW:nth-of-type(1), #ww-content > div.wrapper_wrapper__jj00U.wrapper_box__eMVrW:nth-of-type(1) > .wrapper_container__51TyV
-www.wikiwand.com##section.section_wrapper__8dcj4.top-section:nth-of-type(2) > .wrapper_wrapper__jj00U.wrapper_box__eMVrW, section.section_wrapper__8dcj4.top-section:nth-of-type(2) > .wrapper_wrapper__jj00U.wrapper_box__eMVrW > .wrapper_container__51TyV
-www.wikiwand.com##html:style(font-size: 18px !important;)
-www.wikiwand.com##body:style(font-size: 0.95rem !important;)
-www.wikiwand.com##h1, h2, h3, h4, h5, h6:style(font-size: 1.2rem !important;)
-www.wikiwand.com##p, li, td, th:style(font-size: 0.9rem !important;)
-
-! === Wikipedia ===
-pt.wikipedia.org##.cbnnr-main-container
-en.wikipedia.org##.cbnnr-main-container
-wikipedia.org##.frb-inline-main
-pt.wikipedia.org###mwBA > div:nth-of-type(1)
-en.wikipedia.org###wle-br-banner
-wikipedia.org##.mw-page-header, .mw-footer, .mw-indicators, #siteSub, #jump-to-nav, .vector-page-toolbar-container, .vector-toc-pinned-container, .mw-portlet #p-tb, .vector-sitenotice-container, .mw-sidebar
-pt.wikipedia.org##.mw-content-ltr.mw-parser-output > table.hp-kop:nth-of-type(1) > tbody > tr:nth-of-type(1) > td
-pt.wikipedia.org##.mw-content-ltr.mw-parser-output > table.hp-kop:nth-of-type(1) > tbody > tr:nth-of-type(2) > td
-pt.wikipedia.org###p-vector-user-menu-overflow > .vector-menu-content > .vector-menu-content-list
-pt.wikipedia.org###vector-user-links-dropdown-checkbox
-pt.wikipedia.org###vector-user-links-dropdown-label
-pt.wikipedia.org###vector-appearance-dropdown-checkbox
-pt.wikipedia.org###p-lang-btn-checkbox
-pt.wikipedia.org###p-lang-btn-label
-en.wikipedia.org###p-vector-user-menu-overflow > .vector-menu-content > .vector-menu-content-list
-en.wikipedia.org###vector-appearance-dropdown-checkbox
-en.wikipedia.org###vector-appearance-dropdown-label
-en.wikipedia.org###p-lang-btn-checkbox
-en.wikipedia.org###p-lang-btn-label
-wikipedia.org##html:style(font-family: "Inter", "Segoe UI", "Helvetica Neue", sans-serif !important; font-size: 14px !important;)
-wikipedia.org##body:style(max-width: 1900px !important; margin: auto !important; padding: 10px !important; line-height: 1.6 !important; background-color: #f9f9f9 !important;)
-wikipedia.org##.mw-body:style(background: #ffffff !important; border-radius: 4px !important; box-shadow: 0 0 16px rgba(0,0,0,0.05) !important; padding: 20px !important;)
-wikipedia.org##h1, h2, h3, h4, h5, h6:style(font-weight: 900 !important; margin-top: 1.5em !important; margin-bottom: 0.5em !important; font-size: 1.3rem !important;)
-wikipedia.org##p, li:style(font-size: 0.95rem !important; margin-bottom: 0.75em !important;)
-wikipedia.org##.mw-parser-output ul, .mw-parser-output ol:style(padding-left: 1.2em !important;)
-wikipedia.org##table:style(border-collapse: collapse !important; width: 100% !important;)
-wikipedia.org##th, td:style(border: 1px solid #ddd !important; padding: 4px !important; font-size: 0.9rem !important;)
-wikipedia.org##img:style(border-radius: 8px !important; max-width: 100% !important;)
-wikipedia.org##a:style(color: #1a73e8 !important; text-decoration: none !important;)
-wikipedia.org##a:hover:style(text-decoration: underline !important;)
-wikipedia.org##.box-More_citations_needed.plainlinks.metadata.ambox.ambox-content.ambox-Refimprove:style(margin-left: 0 !important; margin-right: 0 !important; max-width: 80% !important; border-radius: 2px !important; padding: 2px !important; background-color: #fff8dc !important; border: 1px solid #ffe599 !important; box-shadow: none !important; font-size: 0.9rem !important;)
-wikipedia.org##.mw-footer-container
-
-! Wikiwand
-www.wikiwand.com##._actions_gly3d_3
-www.wikiwand.com##._container_1hvza_1
-www.wikiwand.com##._container_zkb23_1
-www.wikiwand.com##.footer_content__dXp0w
-www.wikiwand.com##section.section_wrapper__8dcj4.top-section:nth-of-type(2) > .wrapper_wrapper__jj00U.wrapper_box__eMVrW > .wrapper_container__51TyV
-www.wikiwand.com##section.section_wrapper__8dcj4.top-section:nth-of-type(2) > .wrapper_wrapper__jj00U.wrapper_box__eMVrW
-www.wikiwand.com###ww-content > div.wrapper_wrapper__jj00U.wrapper_box__eMVrW:nth-of-type(1)
-
-! UOL Motor1 / InsideEVs
-motor1.uol.com.br,insideevs.uol.com.br##.m1-newsfeed_sidebar-wrapper, .m1-newsfeed_sidebar
-motor1.uol.com.br,insideevs.uol.com.br##.m1-top-comments__body
-motor1.uol.com.br,insideevs.uol.com.br##.m1-basic-wrapper.m1-ads-placeholder > .m1-ads-placeholder-grid
-motor1.uol.com.br##.m1-basic-wrapper.m1-basic-wrapper-grad:nth-of-type(3) > .m1-newsfeed.m1-basic-wrapper-grid
-motor1.uol.com.br##[id*="_M1_br_DMPU_dmpu_first_"], [id*="_M1_br_DMPU_dmpu_1_"]
-motor1.uol.com.br##.item.sidebar.flex.flex-col.gap-spacing-md-lg
-motor1.uol.com.br###post_sidebar
-
-! WebMotors
-www.webmotors.com.br##.modal--content.modal--financing
-www.webmotors.com.br##.overlay.overlay--active
-www.webmotors.com.br##.modal.modal--open
-www.webmotors.com.br###ad-search-result-05
-
-! Quatro Rodas Abril
-quatrorodas.abril.com.br##.f-brands > .container
-quatrorodas.abril.com.br##.block.cinquenta-anos.light
-quatrorodas.abril.com.br##[id^="abril_widget_assinatura-"]
+! === abril.com.br ===
 quatrorodas.abril.com.br##.ads.after-text.noreadme-audima
 quatrorodas.abril.com.br###anchorToggle
-quatrorodas.abril.com.br##.top-share.noreadme-audima
-quatrorodas.abril.com.br##.top-share.noreadme-audima
-quatrorodas.abril.com.br##.top-share.noreadme-audima
-quatrorodas.abril.com.br##.noreadme-audima.mobile-assine-ticker__track > span:nth-of-type(1)
-quatrorodas.abril.com.br##.noreadme-audima.mobile-assine-ticker
-quatrorodas.abril.com.br##.google-preferred-source-btn
-quatrorodas.abril.com.br##.accessibility-buttons.noreadme-audima.has-google-btn
-quatrorodas.abril.com.br##.dropdown-resumo
-quatrorodas.abril.com.br###audima-iframe
-quatrorodas.abril.com.br##.noreadme-audima.mobile-assine.hide-l.on > span
-quatrorodas.abril.com.br##.mobile-assine.hide-l.on > span
 
-! Noticias Automotivas
-www.noticiasautomotivas.com.br##.ml-form-align-center, [id^="dsq-app"]
-www.noticiasautomotivas.com.br##.crunchify-social, .rmp-rating-widget
-www.noticiasautomotivas.com.br##[href*="https://news.google.com/publications/CAAiEHMyvWNtUgpkaWzXJ7igMcYqFAgKIhBzMr1jbVIKZGls1ye4oDHG"] > .ezlazyloaded
-www.noticiasautomotivas.com.br##.cat-links
-www.noticiasautomotivas.com.br##.na-auto-poll
-www.noticiasautomotivas.com.br##.entry-content > div:nth-of-type(2)
-www.noticiasautomotivas.com.br##.author-box
-www.noticiasautomotivas.com.br##.inside-article > div:nth-of-type(3)
-www.noticiasautomotivas.com.br##.caixa-veja-tambem
-! As regras abaixo são muito genéricas e podem causar falsos positivos. Use com cautela ou torne-as mais específicas.
-! www.noticiasautomotivas.com.br##b:nth-of-type(1)
-! www.noticiasautomotivas.com.br##b:nth-of-type(2)
+! === adrenaline.com.br ===
+www.adrenaline.com.br##.adr-ps-official > div
+! FRAGIL
+www.adrenaline.com.br##.code-block.code-block-65 > div, .code-block.code-block-66 > div, .code-block.code-block-67 > div
+! FRAGIL
+www.adrenaline.com.br##.section-videos-banner.d-none.d-lg-block.perfmatters-lazy.entered.pmloaded
 
-! Car.blog.br / Motorvicio.com (Blogger)
-www.car.blog.br,www.motorvicio.com##.about-author, .entry-tags, .blog-post-comments.comments-system-blogger
-www.car.blog.br,www.motorvicio.com##[id^="PopularPosts"], [id^="BlogList"]
-www.car.blog.br,www.motorvicio.com##[id^="Label"], [id^="BlogArchive"], [id^="HTML"], [id^="FeaturedPost"]
-www.car.blog.br,www.motorvicio.com##.index-sidebar, #index-sidebar, #item-sidebar
+! === bloomberglinea.com.br ===
+www.bloomberglinea.com.br##[id^="arcad-feature-"]
+www.bloomberglinea.com.br##.p-2.block.video-size-320x180
+! FRAGIL
+www.bloomberglinea.com.br###lazy_81337 .flex-chain .mb-4
 
-! UOL.com.br
-! Gazeta do Povo: CSS Modules com hash por deploy. Os filtros abaixo usam
-! prefixos de módulo ([class^="..."]) para sobreviver a novos hashes.
-! Nota: "adsFooter" e "AdsFooter" são módulos distintos.
+! === gazetadopovo.com.br ===
+! Gazeta do Povo uses CSS Modules with a per-deploy hash. The rules below
+! match the module prefix ([class^="..."]) to survive new hashes.
+! Note: "adsFooter" and "AdsFooter" are distinct modules.
 www.gazetadopovo.com.br##[class^="adsFooter-module-scss-module__"], [class^="AdsFooter-module-scss-module__"]
 www.gazetadopovo.com.br##[class^="adMobile-module-scss-module__"]
 www.gazetadopovo.com.br##[class^="topBannerAd-module-scss-module__"]
 www.gazetadopovo.com.br##[class^="AdBanner-module-scss-module__"]
 www.gazetadopovo.com.br##[id^="position_"]
-www.gazetadopovo.com.br###header
 www.gazetadopovo.com.br##[class^="homeAdSlot-module-scss-module__"]
-www.gazetadopovo.com.br##[class^="postAside-module-scss-module__"]
 www.gazetadopovo.com.br##[class^="adBanner-module-scss-module__"]
 www.gazetadopovo.com.br##[id^="d-pos-"]
 www.gazetadopovo.com.br##[class^="outbrain-module-scss-module__"]
-www.gazetadopovo.com.br##[class^="newsOnSmartphone-module-scss-module__"]
 www.gazetadopovo.com.br##[class^="adSidebar-module-scss-module__"]
 www.gazetadopovo.com.br##[class^="adDesktop-module-scss-module__"]
-www.gazetadopovo.com.br##[class^="widgetNewsChannel-module-scss-module__"]
 www.gazetadopovo.com.br##[class^="tudoSobreTagLayout-module-scss-module__"][class$="__publicidade"]
-www.gazetadopovo.com.br##[class^="ButtonWhatsAppNews-module-scss-module__"]
 www.gazetadopovo.com.br###native
-www.gazetadopovo.com.br###pianoContentPrimary
-! UOL Notícias: player do canal-uol-video (id "yt--<hash>" muda por deploy)
-noticias.uol.com.br##[class^="canal-uol-video__"]
-noticias.uol.com.br##[id^="yt--"]
-! Frágil a deploy: classes só de hash, sem parte estável para padronizar
+
+! === infomoney.com.br ===
+! FRAGIL
+www.infomoney.com.br##.bg-wl-neutral-100.max-w-9xl.w-screen[class*="h-\["]
+www.infomoney.com.br###Native-1 .flex.gap-4, #Native-2 .flex.gap-4
+www.infomoney.com.br###SUPER-1 > div, #SUPER-2 > div, #SUPER-3 > div
+
+! === moneytimes.com.br ===
+www.moneytimes.com.br###ad-slot-inarticle-mobile_2
+! FRAGIL
+www.moneytimes.com.br##div.borderAD.borderAD-mobile:nth-of-type(9)
+
+! === receiteria.com.br ===
+www.receiteria.com.br###banner-300x250-area
+! FRAGIL
+www.receiteria.com.br##div.adpost:nth-of-type(6)
+
+! === reclameaqui.com.br ===
+! FRAGIL
+www.reclameaqui.com.br##.sc-nvfyvf-2.jlzgwY > div:nth-of-type(1) > div:nth-of-type(1)
+
+! === tecnoblog.net ===
+tecnoblog.net###sidebanner_single, #ad-side-small-1, #ad-side-small-2
+tecnoblog.net###fullbanner-container
+
+! === tudocelular.com ===
+www.tudocelular.com##[src*="/new_files/ajax/bf_new.php"]
+! FRAGIL
+www.tudocelular.com###main_container > div:nth-of-type(4)
+
+! === uol.com.br ===
+motor1.uol.com.br,insideevs.uol.com.br##.m1-basic-wrapper.m1-ads-placeholder > .m1-ads-placeholder-grid
+motor1.uol.com.br##[id*="_M1_br_DMPU_dmpu_first_"], [id*="_M1_br_DMPU_dmpu_1_"]
+! FRAGIL
 noticias.uol.com.br##.ZWlWrZbx > div.AOibiaBt:nth-of-type(1)
 www.uol.com.br##.cardAd[class*="cardAd--"][class*="showLabel"]
 www.uol.com.br###uol-play-1190-340-area-1
@@ -171,167 +84,67 @@ www.uol.com.br##.cardProducts.advertisementArea--showLabel
 www.uol.com.br###esporte-e-negocios-1190-390-area-1
 www.uol.com.br###vitrine-shopping-uol
 www.uol.com.br###produtos-7-mods-1190-300-area-1
+! FRAGIL
 www.uol.com.br###m9vmr52a
+! FRAGIL
 www.uol.com.br###m9vmr4zn3fe .cardAd
-www.uol.com.br##section.orderSections__section.section:nth-of-type(7), section.orderSections__section.section:nth-of-type(8), section.orderSections__section.section:nth-of-type(9), section.orderSections__section.section:nth-of-type(10), section.orderSections__section.section:nth-of-type(11), section.orderSections__section.section:nth-of-type(15), section.orderSections__section.section:nth-of-type(16), section.orderSections__section.section:nth-of-type(17), section.orderSections__section.section:nth-of-type(18)
-www.uol.com.br##section.orderSections__section.section:nth-of-type(5) > .container > div.row:nth-of-type(1) > div.col-24:nth-of-type(2)
-www.uol.com.br##.cardTeams__headerCard.edgeToEdge--xs.cardTeams__animated.headerCard
-www.uol.com.br##.blackBar
-www.uol.com.br##.footer
-www.uol.com.br##[class*="cardVideo__containerPlayer"], .cardVideo__header.cardVideo__live__header
-! Frágil a deploy: id só de hash, sem parte estável
+! FRAGIL
 www.uol.com.br###mfne933n
-www.folha.uol.com.br##.col.col--md-2-5.col--lg-1-3.col-offset--lg-3-14
-www.folha.uol.com.br###top-signup-close
-www.folha.uol.com.br###c-top-signup-inner
-www.folha.uol.com.br##.col.col--md-1-5
-www1.folha.uol.com.br###paywall-flutuante
-www1.folha.uol.com.br###top-signup-close
-www1.folha.uol.com.br###c-top-signup-inner > .container > div.flex.flex--center:nth-of-type(1)
-www1.folha.uol.com.br###c-top-signup-inner
 
-! Tecnoblog.net - Comprehensive cleanup
-tecnoblog.net###sidebanner_single, #ad-side-small-1, #ad-side-small-2
-tecnoblog.net##.tb-single-tecnochat, .tb-newsletter, .tb_widget_yt
-tecnoblog.net###comments-body, #fullbanner-container, #sidebar, #footer
-tecnoblog.net##.single-post-relateds.related-tecnocast
-tecnoblog.net##.grid8.single-components.default-layout > section
-tecnoblog.net##.team
+! === webmotors.com.br ===
+www.webmotors.com.br###ad-search-result-05
 
-! Canaltech
+! === abril.com.br ===
+quatrorodas.abril.com.br##[id^="abril_widget_assinatura-"]
+quatrorodas.abril.com.br##.noreadme-audima.mobile-assine-ticker__track > span:nth-of-type(1)
+quatrorodas.abril.com.br##.noreadme-audima.mobile-assine-ticker
+quatrorodas.abril.com.br##.google-preferred-source-btn
+quatrorodas.abril.com.br##.mobile-assine.hide-l.on > span
+
+! === adrenaline.com.br ===
+www.adrenaline.com.br##.barra-grupos.barra-grupos-azul
+! FRAGIL
+www.adrenaline.com.br##div.barra-grupos:nth-of-type(6)
+www.adrenaline.com.br##.mc-newsletter-block
+
+! === bloomberglinea.com.br ===
+www.bloomberglinea.com.br##[id^="offer_"]
+www.bloomberglinea.com.br##.piano-newsletter, .piano-newsletter-container
+
+! === canaltech.com.br ===
+! FRAGIL
 canaltech.com.br##.mt-6.flex.flex-col.rounded.bg-mglBlue300
+! FRAGIL
 canaltech.com.br##.sticky.top-2 > .flex.flex-col.rounded.bg-mglBlue300.p-6.text-mglGray50.mt-4
+! FRAGIL
 canaltech.com.br##.mb-\[24px\].flex.flex-col.items-center.justify-between.gap-4.rounded-md.bg-white.p-4.text-center.shadow-mdc-elevation-z9-3.outline.outline-2.outline-\[\#25D366\].phone\:flex-row.phone\:text-left
 
-! Adrenaline
-www.adrenaline.com.br##.adr-ps-official > div
-www.adrenaline.com.br##.barra-grupos.barra-grupos-azul
-www.adrenaline.com.br##div.barra-grupos:nth-of-type(6)
-www.adrenaline.com.br##.code-block.code-block-65 > div, .code-block.code-block-66 > div, .code-block.code-block-67 > div
-www.adrenaline.com.br##.mc-newsletter-block
-www.adrenaline.com.br##.single-text-informative-content
-www.adrenaline.com.br##.wrapper.single-text-main.section-comments
-www.adrenaline.com.br##.section-videos-banner.d-none.d-lg-block.perfmatters-lazy.entered.pmloaded
+! === gazetadopovo.com.br ===
+www.gazetadopovo.com.br##[class^="newsOnSmartphone-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="widgetNewsChannel-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="ButtonWhatsAppNews-module-scss-module__"]
 
-! TudoCelular
-www.tudocelular.com##[src*="/new_files/ajax/bf_new.php"]
-www.tudocelular.com###main_container > div:nth-of-type(4)
-www.tudocelular.com###bottomnav
-www.tudocelular.com##.big_notices.inline_block.inline_block_news
-
-! LinkedIn
-! Frágil a deploy: classes só de hash, sem parte estável para padronizar
-www.linkedin.com##._38107fe3._289e92b9.ad9b1055._31adabea._78537bca._851063bb.dcd29c5c._2dce6504 > .dfebbce0.e9d2dfe0.cc5a989e.f55385c8.cc52c39b._372ef5f2._573f0970.efc69399.e116166d._2dce6504
-www.linkedin.com##._7e533709.d228a167._106edec8._6eefe3de._3f2d9db7._1bc4a9a0.eaf8f736._6cd76367.c38ce1cc._0281385e._6d4e21bf.e116166d._93797b7c._2dce6504 > .dfebbce0.e9d2dfe0.cc5a989e.f55385c8.cc52c39b._372ef5f2.b06de810._795e33d6.dcd29c5c._2dce6504 > div.dfebbce0.e9d2dfe0.cc5a989e.f55385c8.cc52c39b._372ef5f2.b06de810._2dce6504:nth-of-type(3) > div.dfebbce0.e9d2dfe0.cc5a989e.f55385c8.cc52c39b._372ef5f2.b06de810._2dce6504:nth-of-type(1)
-www.linkedin.com##.fb921db8._0c74bc36.c38ce1cc._0281385e._19a0a3e2._89c5ce88.bbf7948c._98c4b229.eba9bbe3.a8ea6bf6._7b625940._778651db._586c9f71._53281dd1
-www.linkedin.com##.dfebbce0.e9d2dfe0.cc5a989e.f55385c8.cc52c39b._372ef5f2.b06de810._851063bb._6d4e21bf.e1271f9c._2dce6504 > div.dfebbce0.e9d2dfe0.cc5a989e.f55385c8.cc52c39b._372ef5f2.b06de810._2dce6504:nth-of-type(2)
-
-! InfoMoney - Ad containers
-www.infomoney.com.br##.bg-wl-neutral-100.max-w-9xl.w-screen[class*="h-\["]
-www.infomoney.com.br###Native-1 .flex.gap-4, #Native-2 .flex.gap-4
-www.infomoney.com.br###SUPER-1 > div, #SUPER-2 > div, #SUPER-3 > div
-
-! Bloomberg Linea - Arcad features and offers
-www.bloomberglinea.com.br##[id^="arcad-feature-"]
-www.bloomberglinea.com.br##[id^="offer_"]
-www.bloomberglinea.com.br##.ts-share-bar-custom.btw
-www.bloomberglinea.com.br##.piano-newsletter, .piano-newsletter-container
-www.bloomberglinea.com.br##.p-2.block.video-size-320x180
-www.bloomberglinea.com.br##.col-sm-12.col-md-xl-4
-www.bloomberglinea.com.br###lazy_81337 .flex-chain .mb-4
-
-! Outros sites
-www.receiteria.com.br###banner-300x250-area
-www.receiteria.com.br##div.adpost:nth-of-type(6)
-www.reclameaqui.com.br##.sc-nvfyvf-2.jlzgwY > div:nth-of-type(1) > div:nth-of-type(1)
-crusoe.com.br##.adwall-content
-crusoe.com.br###al-adwall-ui
-www.moneytimes.com.br###ad-slot-inarticle-mobile_2
-www.moneytimes.com.br##div.borderAD.borderAD-mobile:nth-of-type(9)
-
-
-
-! === Anti-paywall (based on Burlesco) ===
-! Ported from https://github.com/burlesco/userscript/blob/master/src/burlesco.user.js
-! For full coverage (including sites this list can't reach), install
-! Tampermonkey and add the Burlesco userscript as a complement:
-! https://github.com/burlesco/userscript/blob/master/src/burlesco.user.js
-! Not covered here: jota.info, ft.com, wsj.com, haaretz.com, haaretz.co.il,
-! gauchazh.clicrbs.com.br - they rely on User-Agent/Referer spoofing via
-! GM_xmlhttpRequest, which no browser filter/scriptlet can do; only the
-! userscript reaches them.
-
-! Anti-paywall: network blocking
-||cdn.tinypass.com/api/tinypass.min.js^
-||api.tinypass.com^
-||dashboard.tinypass.com/xbuilder/experience/load*
-||correio-static.cworks.cloud/vendor/bower_components/paywall.js/paywall.js
-||paywall.folha.uol.com.br^
-@@||paywall.folha.uol.com.br/status.php^
-||static.folha.uol.com.br/paywall/*
-||static.infoglobo.com.br/paywall/register-piano/*/scripts/nova-tela-register.js
-||static.infoglobo.com.br/paywall/js/tiny.js
-||ogjs.infoglobo.com.br/*/js/controla-acesso-aux.js
-||netdeal.com.br^
-||correio.rac.com.br/includes/js/novo_cp/fivewall.js*
-||fivewall.com.br^
-||nytimes.com/js/mtr.js
-||washingtonpost.com/wp-stat/pwapi/*
-||tm.jsuol.com.br/modules/content-gate.js
-||paywall.nsctotal.com.br/behaviors
-||folhadelondrina.com.br/login.php*
-||eltiempo.com/js/desktopArticle.js*
-||haaretz.co.il/*/inter.js
-||themarker.com/*/inter.js
-||diarinho.com.br/wp-admin/admin-ajax.php
-||abril.com.br/wp-content/plugins/abril-plugins/abril-paywall/js/paywall.js*
-||exame.com/wp-content/themes/exame-new/js/pywll.js
-||prisa-el-pais-brasil-prod.cdn.arcpublishing.com/arc/subs/p.js
-||prisa-el-pais-prod.cdn.arcpublishing.com/arc/subs/p.js
-||brasil.elpais.com/pf/resources/dist/js/article.js*
-||gauchazh.clicrbs.com.br/static/signwall.*.min.js
-||zephr.com/zephr-browser/*/zephr-browser.umd.js
-
-! Anti-paywall: cosmetic-only fixes
-correiodopovo.com.br##[id^="pwm"] > div
-correiodopovo.com.br##[id^="pwm"] > iframe
-correiodopovo.com.br##body:style(overflow: initial !important;)
-foreignpolicy.com###paywall_bg
-foreignpolicy.com##body:style(overflow: visible !important;)
-em.com.br##.news-blocked
-em.com.br##.news-blocked-no-scroll:style(overflow: auto !important; width: auto !important; position: unset !important;)
-em.com.br##div[itemprop="articleBody"]:style(height: auto !important;)
-wired.com##.paywall-container-component
-forbes.com##.zephr-backdrop
-forbes.com##.zephr-generic-modal
-forbes.com##html:style(overflow: auto !important;)
-seudinheiro.com###premium-paywall
-seudinheiro.com##body:style(overflow: initial !important;)
+! === globo.com ===
 revistagalileu.globo.com###detecta-adblock
 revistagalileu.globo.com##body:style(overflow: initial !important;)
 
-! Anti-paywall: scriptlet-based fixes (see user-antipaywall.js)
-crusoe.com.br##+js(user-antipaywall.js)
-economist.com##+js(user-antipaywall.js)
-folha.uol.com.br##+js(user-antipaywall.js)
-estadao.com.br##+js(user-antipaywall.js)
-abril.com.br##+js(user-antipaywall.js)
-correio24horas.com.br##+js(user-antipaywall.js)
-nytimes.com##+js(user-antipaywall.js)
-bloomberg.com##+js(user-antipaywall.js)
-diariodaregiao.com.br##+js(user-antipaywall.js)
-diariopopular.com.br##+js(user-antipaywall.js)
-dgabc.com.br##+js(user-antipaywall.js)
-newsweek.pl##+js(user-antipaywall.js)
-forbes.pl##+js(user-antipaywall.js)
-observador.pt##+js(user-antipaywall.js)
-technologyreview.com##+js(user-antipaywall.js)
+! === noticiasautomotivas.com.br ===
+www.noticiasautomotivas.com.br##.ml-form-align-center
+www.noticiasautomotivas.com.br##[href*="https://news.google.com/publications/CAAiEHMyvWNtUgpkaWzXJ7igMcYqFAgKIhBzMr1jbVIKZGls1ye4oDHG"] > .ezlazyloaded
 
-! Scriptlets:
- wikipedia.org##+js(user-redirect-wikipedia.js)
-instagram.com##+js(user-redirect-instagram.js)
-imdb.com##+js(user-redirect-imdb.js)
-quora.com##+js(user-redirect-quora.js)
-youtube.com##+js(user-redirect-youtube.js)
-reddit.com##+js(user-redirect-reddit.js)
-tiktok.com##+js(user-redirect-tiktok.js)
+! === tecnoblog.net ===
+tecnoblog.net##.tb-single-tecnochat, .tb-newsletter, .tb_widget_yt
+
+! === uol.com.br ===
+noticias.uol.com.br##[class^="canal-uol-video__"]
+! FRAGIL
+noticias.uol.com.br##[id^="yt--"]
+www.folha.uol.com.br###top-signup-close
+www.folha.uol.com.br###c-top-signup-inner
+www1.folha.uol.com.br###top-signup-close
+www1.folha.uol.com.br###c-top-signup-inner
+
+! === webmotors.com.br ===
+www.webmotors.com.br##.modal--content.modal--financing
+www.webmotors.com.br##.overlay.overlay--active
+www.webmotors.com.br##.modal.modal--open

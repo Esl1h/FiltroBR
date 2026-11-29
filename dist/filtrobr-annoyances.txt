@@ -1,0 +1,65 @@
+[Adblock Plus 2.0]
+! Title: FiltroBR: incômodos
+! Description: Somente incômodos (newsletter, pedidos de assinatura, banners de WhatsApp e Google News) em sites usados por brasileiros.
+! Homepage: https://github.com/Esl1h/FiltroBR
+! Support: https://github.com/Esl1h/FiltroBR/issues
+! License: https://github.com/Esl1h/FiltroBR/blob/main/LICENSE
+! Version: 2026.11.29.1
+! Last modified: Sun, 29 Nov 2026 04:35:01 +0000
+! Expires: 1 day
+! Entries: 30
+
+! === abril.com.br ===
+quatrorodas.abril.com.br##[id^="abril_widget_assinatura-"]
+quatrorodas.abril.com.br##.noreadme-audima.mobile-assine-ticker__track > span:nth-of-type(1)
+quatrorodas.abril.com.br##.noreadme-audima.mobile-assine-ticker
+quatrorodas.abril.com.br##.google-preferred-source-btn
+quatrorodas.abril.com.br##.mobile-assine.hide-l.on > span
+
+! === adrenaline.com.br ===
+www.adrenaline.com.br##.barra-grupos.barra-grupos-azul
+! FRAGIL
+www.adrenaline.com.br##div.barra-grupos:nth-of-type(6)
+www.adrenaline.com.br##.mc-newsletter-block
+
+! === bloomberglinea.com.br ===
+www.bloomberglinea.com.br##[id^="offer_"]
+www.bloomberglinea.com.br##.piano-newsletter, .piano-newsletter-container
+
+! === canaltech.com.br ===
+! FRAGIL
+canaltech.com.br##.mt-6.flex.flex-col.rounded.bg-mglBlue300
+! FRAGIL
+canaltech.com.br##.sticky.top-2 > .flex.flex-col.rounded.bg-mglBlue300.p-6.text-mglGray50.mt-4
+! FRAGIL
+canaltech.com.br##.mb-\[24px\].flex.flex-col.items-center.justify-between.gap-4.rounded-md.bg-white.p-4.text-center.shadow-mdc-elevation-z9-3.outline.outline-2.outline-\[\#25D366\].phone\:flex-row.phone\:text-left
+
+! === gazetadopovo.com.br ===
+www.gazetadopovo.com.br##[class^="newsOnSmartphone-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="widgetNewsChannel-module-scss-module__"]
+www.gazetadopovo.com.br##[class^="ButtonWhatsAppNews-module-scss-module__"]
+
+! === globo.com ===
+revistagalileu.globo.com###detecta-adblock
+revistagalileu.globo.com##body:style(overflow: initial !important;)
+
+! === noticiasautomotivas.com.br ===
+www.noticiasautomotivas.com.br##.ml-form-align-center
+www.noticiasautomotivas.com.br##[href*="https://news.google.com/publications/CAAiEHMyvWNtUgpkaWzXJ7igMcYqFAgKIhBzMr1jbVIKZGls1ye4oDHG"] > .ezlazyloaded
+
+! === tecnoblog.net ===
+tecnoblog.net##.tb-single-tecnochat, .tb-newsletter, .tb_widget_yt
+
+! === uol.com.br ===
+noticias.uol.com.br##[class^="canal-uol-video__"]
+! FRAGIL
+noticias.uol.com.br##[id^="yt--"]
+www.folha.uol.com.br###top-signup-close
+www.folha.uol.com.br###c-top-signup-inner
+www1.folha.uol.com.br###top-signup-close
+www1.folha.uol.com.br###c-top-signup-inner
+
+! === webmotors.com.br ===
+www.webmotors.com.br##.modal--content.modal--financing
+www.webmotors.com.br##.overlay.overlay--active
+www.webmotors.com.br##.modal.modal--open
