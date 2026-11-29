@@ -1,0 +1,4 @@
+! === bad ===
+example.com##.a[
+||x.example^$notamodifier
+example.com##.ok
