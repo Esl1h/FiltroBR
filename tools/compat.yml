@@ -1,0 +1,26 @@
+# Source of docs/COMPATIBILITY.md; regenerate with scripts/compat.sh.
+# checked says what was run, not_checked what was not. status is "tested" only after the
+# lists were loaded in the real client and the effect was seen; no entry has reached that yet.
+- client: Brave Shields
+  lists: filtrobr.txt, filtrobr-ads.txt, filtrobr-annoyances.txt, filtrobr-paywall.txt
+  status: untested
+  checked: as regras são aceitas pelo parser do crate adblock-rust 0.13.6 (tools/compile_check, rodado no CI)
+  not_checked: carregar as listas num Brave real; a versão do adblock-rust e as features que o Brave compila hoje; scriptlets e operadores em execução
+
+- client: uBlock Origin
+  lists: filtrobr.txt, filtrobr-ads.txt, filtrobr-annoyances.txt, filtrobr-paywall.txt
+  status: untested
+  checked: todos os nomes de scriptlet existem na wiki do uBO e nenhum é user-* ou trusted-* (tools/scriptlets_check.py, rodado no CI)
+  not_checked: carregar as listas no uBO; remove-class e remove-attr, usados nas listas anti-paywall, estão obsoletos na wiki
+
+- client: AdGuard
+  lists: filtrobr-adguard.txt
+  status: untested
+  checked: a lista é gerada pelo conversor oficial @adguard/agtree 4.4.0 a cada build
+  not_checked: carregar a lista num cliente AdGuard; o conversor é só sintático e aceita até nome de scriptlet que não existe
+
+- client: Resolvedores DNS (NextDNS, AdGuard Home, Pi-hole, dnsmasq, Unbound, RPZ)
+  lists: dist/domains/, gerado só quando src/network tiver domínios (hoje não tem)
+  status: untested
+  checked: o gerador roda sobre as fixtures de tests/; numa execução local o RPZ passou no named-checkzone e o dnsmasq.conf no dnsmasq --test, mas o CI não tem essas ferramentas e pula a validação
+  not_checked: unbound.conf; se wildcard.txt cobre também o domínio sem subdomínio em cada cliente; carregar a saída em qualquer resolvedor
