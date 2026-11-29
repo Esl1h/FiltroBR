@@ -45,13 +45,10 @@ jobs:
           ruff check tools tests
           ruff format --check tools tests
 
-      - name: dist/ is up to date
-        run: |
-          scripts/build.sh
-          git diff --exit-code -- dist filters.txt || {
-            echo "::error::dist/ is out of date: run scripts/build.sh and commit the result"
-            exit 1
-          }
+      # build.yml commits dist/ after the merge, so pull requests do not carry it. The checks
+      # below run on the lists built from this branch's sources.
+      - name: Build dist/
+        run: scripts/build.sh
 
       - name: Tests
         run: |
@@ -61,6 +58,7 @@ jobs:
           tests/aglint.sh
           tests/compile_check.sh
           tests/live-domains.sh
+          tests/compat.sh
           python -m unittest discover -s tests -p 'test_*.py'
 
       - name: Rules follow the policy
