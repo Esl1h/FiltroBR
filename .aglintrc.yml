@@ -1,0 +1,6 @@
+# Lints the uBO-syntax sources in src/. The generated AdGuard list is not linted: AGLint
+# would be checking its own converter's output.
+extends:
+  - aglint:recommended
+syntax:
+  - UblockOrigin

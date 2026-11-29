@@ -2,8 +2,9 @@
   "name": "filtrobr-adguard",
   "private": true,
   "type": "module",
-  "description": "Converts the FiltroBR list from uBlock Origin to AdGuard syntax",
+  "description": "AdGuard tooling for FiltroBR: converts the list to AdGuard syntax and lints it",
   "dependencies": {
+    "@adguard/aglint": "3.0.3",
     "@adguard/agtree": "4.4.0"
   }
 }
