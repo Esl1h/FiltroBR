@@ -20,6 +20,8 @@ Lista de filtros para sites usados por brasileiros: anúncios e incômodos que a
 - `filtrobr-adguard.txt`: a lista principal convertida para a sintaxe do AdGuard (scriptlets e `:style()`), gerada com o conversor da própria AdGuard (`@adguard/agtree`). Ainda não foi testada num cliente AdGuard.
 - `filtrobr-paywall.txt`: anti-paywall, opcional e para uso pessoal. Fica separada porque catálogos padrão não aceitam bypass de paywall. Alguns sites exigem spoof de User-Agent ou Referer e só funcionam com o [userscript do Burlesco](https://github.com/burlesco/userscript) no Tampermonkey. No Brave, regras de rede de primeira parte só valem no modo agressivo do Shields.
 
+O que foi e o que não foi testado em cada cliente está em [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md).
+
 ### Como assinar
 
 URL principal (jsDelivr):
@@ -69,6 +71,8 @@ python3 tools/scriptlets_check.py
 python3 tools/dedupe.py --base main
 scripts/live-domains.sh main
 ```
+
+Não commite `dist/`: o `build.yml` o reconstrói e commita na `main` depois do merge, e o `check.yml` roda as checagens sobre as listas geradas da sua branch.
 
 Os testes ficam em `tests/` (`tests/*.sh` e `python3 -m unittest discover -s tests -p 'test_*.py'`). O `compile_check` precisa do Rust (`cargo`), e a dedupe baixa cerca de 35 MB na primeira vez, com cache por ETag em `.cache/`.
 
