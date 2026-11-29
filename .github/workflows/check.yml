@@ -1,0 +1,88 @@
+name: check
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Full history: the lint, dedupe and domain checks diff against origin/main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/adguard/package-lock.json
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+
+      - name: Install tools
+        run: |
+          npm ci --prefix tools/adguard
+          pip install -r tools/requirements.txt
+          command -v dig > /dev/null || sudo apt-get install -y --no-install-recommends bind9-dnsutils
+
+      - name: Shell and Python lint
+        run: |
+          shellcheck scripts/*.sh tests/*.sh
+          ruff check tools tests
+          ruff format --check tools tests
+
+      - name: dist/ is up to date
+        run: |
+          scripts/build.sh
+          git diff --exit-code -- dist filters.txt || {
+            echo "::error::dist/ is out of date: run scripts/build.sh and commit the result"
+            exit 1
+          }
+
+      - name: Tests
+        run: |
+          tests/check-dist.sh
+          tests/domains.sh
+          tests/lint.sh
+          tests/aglint.sh
+          tests/compile_check.sh
+          tests/live-domains.sh
+          python -m unittest discover -s tests -p 'test_*.py'
+
+      - name: Rules follow the policy
+        run: scripts/lint.sh origin/main
+
+      - name: Rules compile in the adblock-rust parser
+        run: >
+          cargo run --locked --release --quiet --manifest-path tools/compile_check/Cargo.toml --
+          dist/filtrobr.txt dist/filtrobr-ads.txt dist/filtrobr-annoyances.txt dist/filtrobr-paywall.txt
+
+      - name: Scriptlets exist in uBO and are not trusted
+        run: python tools/scriptlets_check.py
+
+      - name: Upstream cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/upstream
+          key: upstream-${{ github.run_id }}
+          restore-keys: upstream-
+
+      - name: New rules are not already upstream
+        run: python tools/dedupe.py --base origin/main
+
+      - name: Blocked domains still resolve
+        run: scripts/live-domains.sh origin/main
