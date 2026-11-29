@@ -51,8 +51,12 @@ Fase 2, scriptlets padrão (só sites brasileiros). Nada abaixo foi aberto num n
 - O cabeçalho de `filtrobr-paywall.txt` lista jota.info, ft.com, wsj.com e haaretz como inalcançáveis; só jota.info e gauchazh são do Brasil, os demais ficaram fora do escopo.
 - Licença do Burlesco, antes de manter regras portadas (também na Fase 3, créditos no cabeçalho da lista `-paywall`).
 
-Fase 3, build:
-- Ferramenta de conversão para a sintaxe AdGuard (AGTree/AGLint ou FiltersCompiler) e se o AdGuard converte `+js()` do uBO automaticamente em listas de terceiros.
+Fase 3, build. Ferramenta escolhida: `@adguard/agtree` 4.4.0 (`RawFilterListConverter`), fixada em `tools/adguard/`:
+- O conversor é só sintático. Ele aceitou `+js(not-a-scriptlet)` e `+js(trusted-set-constant)` sem erro, então a validação de nomes de scriptlet precisa vir do lint da Fase 4.
+- Não verificado: se o AdGuard converte `+js()` do uBO sozinho em listas de terceiros (por isso `filtrobr-adguard.txt` já sai convertida), se os clientes AdGuard aceitam `ubo-remove-class` e `ubo-remove-attr` com o argumento `stay`, e o comportamento em um cliente AdGuard real.
+- `rpz.txt` passou no `named-checkzone` e `dnsmasq.conf` no `dnsmasq --test`. `unbound.conf` não foi validado, porque o `unbound-checkconf` não está instalado. `wildcard.txt` segue o plano (`*.dominio`); falta confirmar, por cliente, se ele cobre também o domínio sem subdomínio.
+- O serial do RPZ é o horário do último commit em `src/network` (1 se não houver histórico git), então o CI precisa de clone completo (`fetch-depth: 0`).
+- `dist/domains/` não é gerado enquanto `src/network` estiver vazio; o build avisa e remove a pasta. Os testes usam fixtures em `tests/fixtures/`.
 
 Fase 4, qualidade:
 - Se o binding Python `adblock` expõe regras inválidas; se não, comparar a contagem de regras lidas com a de linhas.

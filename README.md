@@ -17,6 +17,7 @@ Lista de filtros para sites usados por brasileiros: anúncios e incômodos que a
 - `filtrobr.txt`: lista principal, com anúncios, incômodos (newsletter, pedidos de assinatura, banners de WhatsApp e Google News, anti-adblock) e exceções. É a que a maioria das pessoas quer.
 - `filtrobr-ads.txt`: só anúncios.
 - `filtrobr-annoyances.txt`: só incômodos.
+- `filtrobr-adguard.txt`: a lista principal convertida para a sintaxe do AdGuard (scriptlets e `:style()`), gerada com o conversor da própria AdGuard (`@adguard/agtree`). Ainda não foi testada num cliente AdGuard.
 - `filtrobr-paywall.txt`: anti-paywall, opcional e para uso pessoal. Fica separada porque catálogos padrão não aceitam bypass de paywall. Alguns sites exigem spoof de User-Agent ou Referer e só funcionam com o [userscript do Burlesco](https://github.com/burlesco/userscript) no Tampermonkey. No Brave, regras de rede de primeira parte só valem no modo agressivo do Shields.
 
 ### Como assinar
@@ -33,7 +34,7 @@ Espelho (raw do GitHub):
 https://raw.githubusercontent.com/Esl1h/FiltroBR/main/dist/filtrobr.txt
 ```
 
-Para as outras listas, troque `filtrobr.txt` por `filtrobr-ads.txt`, `filtrobr-annoyances.txt` ou `filtrobr-paywall.txt`.
+Para as outras listas, troque `filtrobr.txt` por `filtrobr-ads.txt`, `filtrobr-annoyances.txt`, `filtrobr-adguard.txt` ou `filtrobr-paywall.txt`.
 
 - **Brave:** abra `brave://settings/shields/filters`, em "Custom filter lists" clique em "Add filter list" e cole a URL.
 - **uBlock Origin (Firefox):** no painel, aba "Listas de filtros", seção "Personalizado", use "Importar...", cole a URL e aplique as mudanças.
@@ -48,7 +49,7 @@ Para as outras listas, troque `filtrobr.txt` por `filtrobr-ads.txt`, `filtrobr-a
 
 Estes itens estão no plano do projeto, mas não foram entregues. Este README só afirma o que já funciona.
 
-- Versão para AdGuard (`filtrobr-adguard.txt`) e saídas de DNS (NextDNS, AdGuard Home, Pi-hole, hosts e outras).
+- Saídas de DNS (NextDNS, AdGuard Home, Pi-hole, hosts e outras). O gerador existe (`scripts/domains.sh`), mas ainda não há domínios em `src/network`, então `dist/domains/` não é publicado.
 - Verificação automática de que cada regra compila no motor do Brave e de que não duplica as listas upstream.
 - Métrica pública de cobertura.
 
@@ -59,6 +60,8 @@ O `filters.txt` na raiz continua existindo, idêntico a `dist/filtrobr.txt`, por
 ### Contribuir
 
 Veja a [política de conteúdo](docs/POLICY.md) antes de propor uma regra. Anúncio não bloqueado, falso positivo ou paywall: abra uma [issue](https://github.com/Esl1h/FiltroBR/issues) com a URL, o navegador e as listas ativas.
+
+Para gerar as listas localmente: `npm ci --prefix tools/adguard && scripts/build.sh`. Para testar: `tests/check-dist.sh && tests/domains.sh`.
 
 ### Licença
 
@@ -72,10 +75,11 @@ It complements, and does not replace, AdGuard Spanish/Portuguese (shown in Brave
 
 - `filtrobr.txt`: main list (ads, annoyances, exceptions).
 - `filtrobr-ads.txt` and `filtrobr-annoyances.txt`: each half on its own.
+- `filtrobr-adguard.txt`: the main list converted to AdGuard syntax with AdGuard's own converter (`@adguard/agtree`). Not yet tested in an AdGuard client.
 - `filtrobr-paywall.txt`: optional paywall bypass for personal use, kept apart because standard catalogs do not accept it. Some sites need User-Agent or Referer spoofing and only work with the [Burlesco userscript](https://github.com/burlesco/userscript) in Tampermonkey.
 
 Subscribe with `https://cdn.jsdelivr.net/gh/Esl1h/FiltroBR@main/dist/filtrobr.txt` (mirror: `https://raw.githubusercontent.com/Esl1h/FiltroBR/main/dist/filtrobr.txt`). In Brave, add it under `brave://settings/shields/filters`; in uBlock Origin, use "Import..." in the "Filter lists" tab.
 
-The AdGuard build, the DNS formats, automated engine and duplicate checks, and a coverage metric are planned but not delivered yet. Existing subscribers of `filters.txt` keep working for at least 6 months; it mirrors the main list only.
+The DNS formats (the generator exists, but `src/network` holds no domains yet), automated engine and duplicate checks, and a coverage metric are planned but not delivered yet. Existing subscribers of `filters.txt` keep working for at least 6 months; it mirrors the main list only.
 
 Read the [content policy](docs/POLICY.md) before proposing a rule. Rules are CC0 1.0; build scripts are MIT.
