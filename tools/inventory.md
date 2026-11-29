@@ -334,3 +334,17 @@ Duplicatas e redundâncias, descartadas na Fase 1.
 - `user-antipaywall.js`: fonte da migração da Fase 2; vai para `archive/personal` e sai do main quando a Fase 2 terminar.
 - `user-redirect-*.js` (7 arquivos): pessoais, vão para `archive/personal`.
 - `LICENSE` (CC0) e `LICENSE-MIT`: decisão de licença pendente em `docs/OPEN-QUESTIONS.md`.
+
+## Decisões do mantenedor (2026-11-29)
+
+- Sai do `main` tudo o que é `personal` e tudo o que tem a marca `ESCOPO`; isso vai para o repositório `Esl1h/dotfilters`.
+- Itens `REVISAR` de `ads`, `annoyances` e `paywall` ficam até serem verificados. Os `personal` com `REVISAR` saem.
+- As duas linhas mistas (L121 e L196) foram divididas: a parte de anúncio ou incômodo ficou em `src/`, a parte pessoal foi para o `dotfilters`.
+- As 7 duplicatas e redundâncias da categoria `bug` foram descartadas (L83, L84, L85, L109, L110, L117, L190).
+
+Resultado da migração da Fase 1:
+
+- `src/`: 46 linhas de anúncios, 30 de incômodos e 42 de paywall (118 no total).
+- `dotfilters`: 82 pessoais, 26 de sites fora do Brasil, 12 de paywall estrangeiro e 15 referências `+js(user-*)` (135 no total).
+- 118 mais 135 mais 7 descartadas dá 260, que é 258 mais as 2 linhas divididas, contadas dos dois lados.
+- Um script descartável conferiu que o conjunto de regras em `src/` e no `dotfilters` é exatamente o esperado a partir deste inventário.
