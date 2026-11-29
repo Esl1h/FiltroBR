@@ -1,0 +1,4 @@
+[Adblock Plus 2.0]
+! === crawl fixture ===
+/ad.js$script
+127.0.0.1##.banner
