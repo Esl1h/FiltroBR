@@ -1,0 +1,6 @@
+! === bad ===
+||ok.example^
+||bad.example^$notanoption
+example.com##.a[
+example.com##.x:style(
+example.com##+js(

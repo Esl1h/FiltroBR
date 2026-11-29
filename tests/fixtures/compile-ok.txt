@@ -1,0 +1,7 @@
+[Adblock Plus 2.0]
+! comment
+||ads.example.com^
+@@||ok.example^
+example.com##.banner
+example.com##.unlock:style(overflow: auto !important)
+example.com##+js(set-cookie, a, 1)
