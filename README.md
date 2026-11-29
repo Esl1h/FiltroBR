@@ -36,6 +36,8 @@ Espelho (raw do GitHub):
 https://raw.githubusercontent.com/Esl1h/FiltroBR/main/dist/filtrobr.txt
 ```
 
+Versão fixa, que nunca muda: troque `@main` por uma tag, por exemplo `https://cdn.jsdelivr.net/gh/Esl1h/FiltroBR@v2026.11.29.1/dist/filtrobr.txt`. Cada [release](https://github.com/Esl1h/FiltroBR/releases) traz um `SHA256SUMS` com os hashes dos arquivos.
+
 Para as outras listas, troque `filtrobr.txt` por `filtrobr-ads.txt`, `filtrobr-annoyances.txt`, `filtrobr-adguard.txt` ou `filtrobr-paywall.txt`.
 
 - **Brave:** abra `brave://settings/shields/filters`, em "Custom filter lists" clique em "Add filter list" e cole a URL.
