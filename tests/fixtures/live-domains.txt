@@ -1,0 +1,4 @@
+# fixture
+
+example.com
+filtrobr-test-does-not-exist.invalid
