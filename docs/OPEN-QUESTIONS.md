@@ -4,9 +4,7 @@ Registro vivo de decisões do mantenedor e de pontos marcados `[VERIFICAR]` no p
 
 ## Decisões pendentes do mantenedor
 
-- Licença das regras: manter CC0 1.0 ou migrar para GPLv3. Os cabeçalhos gerados apontam hoje para o `LICENSE` atual (CC0). Padrão adotado até a decisão: não copiar regras de listas GPL e escrever regras próprias.
-- Rename do repositório para `FiltroBR`: exige confirmação explícita. O README e os cabeçalhos de `dist/` já usam `Esl1h/FiltroBR`, então essas URLs só passam a funcionar depois do rename. Ordem sugerida: renomear, publicar esta branch e só então fazer o merge no `main`. Manter `filters.txt` por pelo menos 6 meses.
-- Publicação do `dotfilters`: o repositório existe só localmente, em `~/GIT/dotfilters`, com quatro commits e sem remote. Criar o repositório público e fazer o push é com o mantenedor. Depois disso, a branch `archive/personal` pode ser apagada.
+- Rename do repositório para `FiltroBR`: autorizado em 2026-11-29, mas o `gh repo rename` foi bloqueado pelo hook do ambiente e ainda não foi feito. O README e os cabeçalhos de `dist/` já usam `Esl1h/FiltroBR`, então essas URLs só passam a funcionar depois do rename. Ordem: renomear, publicar as branches e só então fazer o merge no `main`. Manter `filters.txt` por pelo menos 6 meses.
 - Seed de `src/allowlist/protected-domains.txt`: tem só os sufixos do setor público (`gov.br`, `jus.br`, `leg.br`, `mp.br`, `mil.br`), sem conferência online. Bancos, adquirentes e Pix entram por PR revisado (Fase 6).
 
 ## Decisões tomadas
@@ -14,12 +12,14 @@ Registro vivo de decisões do mantenedor e de pontos marcados `[VERIFICAR]` no p
 - 2026-11-29: o nome da lista pública é FiltroBR (arquivos `dist/filtrobr*.txt`) e o repositório pessoal público é `dotfilters`.
 - 2026-11-29: o conteúdo `personal` e tudo marcado `ESCOPO` (Ultimate Guitar, Songsterr, TheOldReader, Wikiwand, banners da Wikipedia e os paywalls estrangeiros) saem do `main` e vão para o `dotfilters`. A Fase 2 migra só os sites brasileiros: crusoe, folha, estadão, abril, correio24horas, diariodaregiao e diariopopular. O dgabc fica como regra pessoal.
 - 2026-11-29: itens `REVISAR` de anúncios, incômodos e paywall ficam na lista até serem verificados; os `personal` com `REVISAR` saíram.
+- 2026-11-29: o `dotfilters` foi publicado em https://github.com/Esl1h/dotfilters e a branch local `archive/personal` foi apagada.
+- 2026-11-29: licença das regras mantida em CC0 1.0, que é o padrão adotado desde a Fase 1 (não copiar regras de listas GPL e escrever regras próprias). Reabrir se a preferência for GPLv3.
 - Aplicado por padrão, sem objeção registrada: o `Title` dos cabeçalhos usa `FiltroBR: <variante>` em vez do travessão do modelo do plano, por causa da regra global de não usar travessão.
 - Aplicado por padrão: `src/network/` e `src/allowlist/exceptions.txt` não existem enquanto não houver regras, para o comentário de um arquivo vazio não aparecer na lista publicada. O build ignora fontes ausentes.
 
-## Estado intermediário até a Fase 2
+## Estado atual das regras
 
-- `filtrobr-paywall.txt` ainda tem 7 linhas `+js(user-antipaywall.js)`, cada uma marcada com `! TODO(phase 2)`. Em outros navegadores elas não fazem nada, porque scriptlets `user-*` são locais. O `user-antipaywall.js` continua na raiz como fonte da migração.
+- Fase 2 feita: nenhuma lista em `dist/` tem `+js(user-*)` ou `trusted-*`, e `user-antipaywall.js` saiu do repositório. As 7 portas estão em `tests/sites.yml`, todas sem teste em navegador.
 - As regras migradas não têm comentário de evidência, e a deduplicação contra AdGuard Spanish/Portuguese, EasyList e uBlock filters só entra na Fase 4. Por isso a lista pode ter regras que o upstream já cobre.
 
 ## Regras mantidas que a política questiona
@@ -42,8 +42,13 @@ Os números `L<n>` são linhas do `filters.txt` no commit `8b06792`, descritas e
 
 ## Verificar antes de depender (por fase)
 
-Fase 2, scriptlets padrão (só sites brasileiros):
-- Suporte do Brave a `json-prune-fetch-response` caso a regra de rede para `wall.json` da Folha não baste.
+Fase 2, scriptlets padrão (só sites brasileiros). Nada abaixo foi aberto num navegador:
+- Se o Brave tem `set-cookie`, `set-constant`, `remove-class`, `remove-attr` e `remove-cookie`, e se aceita o comportamento `stay` em `remove-class` e `remove-attr`.
+- Se `remove-cookie` sem argumento apaga todos os cookies, como o `eraseAllCookies()` do script antigo (diariopopular).
+- Se o site da Folha tolera o bloqueio de `wall.json`. O script antigo devolvia `{paywall: "off", status: "ok"}`; se o bloqueio não bastar, testar `json-prune-fetch-response` e conferir se o Brave o suporta.
+- diariodaregiao: portado só o `:style(display: block)` de `.noticia-texto`. O script antigo escondia a primeira `.conteudo > .row`, e uma regra cosmética esconderia todas. Achar um seletor que pegue só o bloqueio.
+- correio24horas e abril: o script antigo repetia a limpeza a cada 1 s e depois de 10 s, e o port usa `stay`; conferir se cobre o que o site injeta tarde.
+- O cabeçalho de `filtrobr-paywall.txt` lista jota.info, ft.com, wsj.com e haaretz como inalcançáveis; só jota.info e gauchazh são do Brasil, os demais ficaram fora do escopo.
 - Licença do Burlesco, antes de manter regras portadas (também na Fase 3, créditos no cabeçalho da lista `-paywall`).
 
 Fase 3, build:
