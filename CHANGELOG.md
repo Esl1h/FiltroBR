@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v2026.11.29.1 (2026-11-29)
 
 ### Added
 
@@ -13,6 +13,18 @@
 - Add build script for dist lists
 - Port antipaywall scriptlet to standard ones
 - Generate DNS formats from src/network
+- Lint source rules against the policy
+- Check rules with the adblock-rust parser
+- Report rules already in upstream lists
+- Validate scriptlet names against uBO
+- Warn about blocked domains that are dead
+- Generate compatibility doc from yaml
+
+### CI
+
+- Run checks on pull requests and pushes
+- Build, tag and release lists from main
+- Build dist/ in checks instead of diffing it
 
 ### Changed
 
@@ -33,6 +45,11 @@
 - Record phase 1 decisions and leftovers
 - List sites a filter cannot cover
 - Record phase 2 results and open checks
+- Generate changelog with git-cliff
+- Document AdGuard list and DNS generator
+- Document quality checks and findings
+- Record first CI run and zod alert
+- Record release flow and phase 5 findings
 
 ### Fixed
 
@@ -43,3 +60,7 @@
 
 - Check paywall ports and local scriptlets
 - Cover DNS format generation
+- Cover upstream, dedupe and scriptlet tools
+- Cover AGLint config
+- Cover dead domain warnings
+- Cover compatibility doc generation
