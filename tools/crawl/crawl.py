@@ -57,7 +57,7 @@ HIDE_JS = """css => {
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 }"""
 
-METRICS_JS = """selectors => {
+METRICS_JS = r"""selectors => {
   const vw = innerWidth, vh = innerHeight;
   const shown = e => {
     const r = e.getBoundingClientRect(), s = getComputedStyle(e);
@@ -69,6 +69,23 @@ METRICS_JS = """selectors => {
     return w > 0 && h > 0 && (w * h) / (vw * vh) >= 0.25;
   };
   const locked = e => ['overflow', 'overflowY'].some(p => getComputedStyle(e)[p] === 'hidden');
+  // Boxes of a standard ad size that still show after the lists ran, with an ad-like name or an iframe.
+  const sizes = [[300, 250], [336, 280], [728, 90], [970, 250], [970, 90], [320, 50], [320, 100], [300, 600], [160, 600], [468, 60]];
+  const marker = /(^|[\s_-])(ad|ads|adv|advert\w*|banner|publi\w*|patroc\w*|sponsor\w*|gpt)($|[\s_-])|adsbygoogle/i;
+  const frameOf = e => e.tagName === 'IFRAME' ? e : e.querySelector('iframe');
+  const boxes = [...document.querySelectorAll('iframe, ins, div, aside')].filter(e => {
+    const r = e.getBoundingClientRect();
+    return shown(e) && sizes.some(([w, h]) => Math.abs(r.width - w) <= 2 && Math.abs(r.height - h) <= 2) &&
+      (frameOf(e) || marker.test(e.id + ' ' + String(e.className)));
+  });
+  const slots = boxes.filter(e => !boxes.some(o => o !== e && o.contains(e))).slice(0, 20).map(e => {
+    const r = e.getBoundingClientRect(), frame = frameOf(e);
+    return {
+      selector: e.id ? '#' + CSS.escape(e.id) :
+        e.tagName.toLowerCase() + [...e.classList].slice(0, 3).map(c => '.' + CSS.escape(c)).join(''),
+      width: Math.round(r.width), height: Math.round(r.height), frame: frame ? frame.src.slice(0, 200) : null,
+    };
+  });
   const matches = {};
   for (const sel of selectors) {
     try { matches[sel] = [...document.querySelectorAll(sel)].filter(shown).length; }
@@ -83,6 +100,7 @@ METRICS_JS = """selectors => {
       return (p === 'fixed' || p === 'sticky') && shown(e) && covers(e);
     }).length,
     cls: Math.round((window.__cls || 0) * 1000) / 1000,
+    slots,
     matches,
   };
 }"""

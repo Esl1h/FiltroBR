@@ -205,6 +205,39 @@ class Browser(unittest.TestCase):
         self.assertEqual((plain["metrics"]["overlays"], listed["metrics"]["overlays"]), (1, 0))
         self.assertGreaterEqual(listed["cosmetic_selectors"], 1)
 
+    def test_visible_ad_sized_boxes_with_a_marker_are_reported_as_slots(self):
+        args = argparse.Namespace(timeout=15, settle=0.1, delay=0)
+
+        async def go(url):
+            async with crawl.async_playwright() as playwright:
+                browser = await playwright.chromium.launch()
+                record = await crawl.visit(browser, url, None, [], args)
+                await browser.close()
+                return record
+
+        with serving({"/frame": (200, "text/html", b"<p>x</p>")}) as third:
+            frame = f"http://127.0.0.1:{third.server_address[1]}/frame"
+            page = (
+                "<html><body>"
+                '<div id="ad-slot-top" style="width:728px;height:90px"></div>'
+                '<div class="card" style="width:300px;height:250px"></div>'
+                '<div class="publicidade-box other" style="width:300px;height:250px">'
+                f'<iframe src="{frame}" width="300" height="250"></iframe></div>'
+                '<div id="ad-hidden" style="display:none;width:300px;height:250px"></div>'
+                '<div id="ad-odd-size" style="width:301px;height:200px"></div>'
+                "</body></html>"
+            ).encode()
+            with serving({"/": (200, "text/html", page)}) as site:
+                record = asyncio.run(go(f"http://127.0.0.1:{site.server_address[1]}/"))
+
+        self.assertEqual(
+            record["metrics"]["slots"],
+            [
+                {"selector": "#ad-slot-top", "width": 728, "height": 90, "frame": None},
+                {"selector": "div.publicidade-box.other", "width": 300, "height": 250, "frame": frame},
+            ],
+        )
+
     def test_a_page_that_cannot_load_is_recorded_not_raised(self):
         args = argparse.Namespace(timeout=5, settle=0, delay=0)
 
