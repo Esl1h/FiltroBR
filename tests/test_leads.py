@@ -15,6 +15,8 @@ LIST = """[Adblock Plus 2.0]
 ! ||commented.example.com^
 ||ads.example.com^$third-party,domain=Site.com.br|~skip.com.br
 ||Tracker.example.net/path/pixel.gif
+||whole.example.net^$third-party,~image,script
+||strip.example.net^$removeparam=utm
 @@||allowed.example.org^
 site2.com.br,~off.com.br##.banner
 site3.com.br#?#div:has(.ad)
@@ -30,9 +32,11 @@ class HostsIn(unittest.TestCase):
         self.assertEqual(
             leads.hosts_in(LIST),
             {
-                "ads.example.com": {"blocked"},
+                "ads.example.com": {"partial"},
                 "site.com.br": {"site"},
-                "tracker.example.net": {"blocked"},
+                "tracker.example.net": {"partial"},
+                "whole.example.net": {"blocked"},
+                "strip.example.net": {"partial"},
                 "site2.com.br": {"site"},
                 "site3.com.br": {"site"},
             },
@@ -41,6 +45,18 @@ class HostsIn(unittest.TestCase):
     def test_a_host_can_be_both(self):
         found = leads.hosts_in("||cdn.example.com^\ncdn.example.com##.ad\n")
         self.assertEqual(found, {"cdn.example.com": {"blocked", "site"}})
+
+    def test_only_a_plain_whole_host_rule_is_blocked(self):
+        for rest, kind in (
+            ("^", "blocked"),
+            ("^|", "blocked"),
+            ("^$third-party", "blocked"),
+            ("", "partial"),
+            ("/ads/", "partial"),
+            ("^$domain=a.com", "partial"),
+            ("^$csp=x", "partial"),
+        ):
+            self.assertEqual(leads.kind_of(rest), kind, rest)
 
 
 class Classify(unittest.TestCase):
@@ -72,6 +88,36 @@ class Classify(unittest.TestCase):
 
     def test_a_live_uncovered_host_is_a_lead(self):
         self.assertEqual(self.status("ads.example.com"), "lead")
+
+
+class SeenIn(unittest.TestCase):
+    @staticmethod
+    def page(url, *requests, status=200):
+        return {
+            "url": url,
+            "status": status,
+            "error": None,
+            "requests": [{"url": u, "type": "script"} for u in requests],
+        }
+
+    def test_counts_third_party_sites_and_unblocked_requests(self):
+        results = [
+            {
+                "pages": [
+                    self.page("https://a.com.br/", "https://cdn.ads.net/x.js", "https://cdn.ads.net/y.js")
+                ]
+            },
+            {"pages": [self.page("https://b.com.br/", "https://ads.net/z.js", "https://other.net/z.js")]},
+            {"pages": [self.page("https://ads.net/", "https://ads.net/own.js")]},  # first party
+            {"pages": [self.page("https://c.com.br/", "https://ads.net/e.js", status=403)]},
+        ]
+        found = leads.seen_in(results, {"ads.net"}, lambda url, page, kind: url.endswith("x.js"))
+        self.assertEqual(found, {"ads.net": {"sites": {"a.com.br", "b.com.br"}, "open": 2}})
+
+    def test_a_host_nobody_requested_is_absent(self):
+        self.assertEqual(
+            leads.seen_in([{"pages": [self.page("https://a.com.br/")]}], {"ads.net"}, lambda *_: False), {}
+        )
 
 
 class Exists(unittest.TestCase):
