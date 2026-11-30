@@ -204,6 +204,8 @@ class Browser(unittest.TestCase):
         self.assertEqual(listed["metrics"]["matches"], {".banner": 0})
         self.assertEqual((plain["metrics"]["overlays"], listed["metrics"]["overlays"]), (1, 0))
         self.assertGreaterEqual(listed["cosmetic_selectors"], 1)
+        self.assertEqual(plain["metrics"]["overlay_details"], [{"selector": "div.banner", "text": "anuncio"}])
+        self.assertEqual(listed["metrics"]["overlay_details"], [])
 
     def test_visible_ad_sized_boxes_with_a_marker_are_reported_as_slots(self):
         args = argparse.Namespace(timeout=15, settle=0.1, delay=0)
@@ -225,6 +227,7 @@ class Browser(unittest.TestCase):
                 f'<iframe src="{frame}" width="300" height="250"></iframe></div>'
                 '<div id="ad-hidden" style="display:none;width:300px;height:250px"></div>'
                 '<div id="ad-odd-size" style="width:301px;height:200px"></div>'
+                '<div class="content-publication-data" style="width:320px;height:50px"></div>'
                 "</body></html>"
             ).encode()
             with serving({"/": (200, "text/html", page)}) as site:

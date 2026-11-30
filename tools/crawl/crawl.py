@@ -71,20 +71,25 @@ METRICS_JS = r"""selectors => {
   const locked = e => ['overflow', 'overflowY'].some(p => getComputedStyle(e)[p] === 'hidden');
   // Boxes of a standard ad size that still show after the lists ran, with an ad-like name or an iframe.
   const sizes = [[300, 250], [336, 280], [728, 90], [970, 250], [970, 90], [320, 50], [320, 100], [300, 600], [160, 600], [468, 60]];
-  const marker = /(^|[\s_-])(ad|ads|adv|advert\w*|banner|publi\w*|patroc\w*|sponsor\w*|gpt)($|[\s_-])|adsbygoogle/i;
+  const marker = /(^|[\s_-])(ad|ads|adv|advert\w*|banner|publicidade|publicitari\w*|patroc\w*|sponsor\w*|gpt)($|[\s_-])|adsbygoogle/i;
   const frameOf = e => e.tagName === 'IFRAME' ? e : e.querySelector('iframe');
   const boxes = [...document.querySelectorAll('iframe, ins, div, aside')].filter(e => {
     const r = e.getBoundingClientRect();
     return shown(e) && sizes.some(([w, h]) => Math.abs(r.width - w) <= 2 && Math.abs(r.height - h) <= 2) &&
       (frameOf(e) || marker.test(e.id + ' ' + String(e.className)));
   });
+  const describe = e => e.id ? '#' + CSS.escape(e.id) :
+    e.tagName.toLowerCase() + [...e.classList].slice(0, 3).map(c => '.' + CSS.escape(c)).join('');
   const slots = boxes.filter(e => !boxes.some(o => o !== e && o.contains(e))).slice(0, 20).map(e => {
     const r = e.getBoundingClientRect(), frame = frameOf(e);
     return {
-      selector: e.id ? '#' + CSS.escape(e.id) :
-        e.tagName.toLowerCase() + [...e.classList].slice(0, 3).map(c => '.' + CSS.escape(c)).join(''),
-      width: Math.round(r.width), height: Math.round(r.height), frame: frame ? frame.src.slice(0, 200) : null,
+      selector: describe(e), width: Math.round(r.width), height: Math.round(r.height),
+      frame: frame ? frame.src.slice(0, 200) : null,
     };
+  });
+  const overlays = [...document.querySelectorAll('body *')].filter(e => {
+    const p = getComputedStyle(e).position;
+    return (p === 'fixed' || p === 'sticky') && shown(e) && covers(e);
   });
   const matches = {};
   for (const sel of selectors) {
@@ -95,10 +100,10 @@ METRICS_JS = r"""selectors => {
     text: document.body ? document.body.innerText.length : 0,
     scroll_locked: (locked(document.documentElement) || locked(document.body)) &&
       document.documentElement.scrollHeight > vh,
-    overlays: [...document.querySelectorAll('body *')].filter(e => {
-      const p = getComputedStyle(e).position;
-      return (p === 'fixed' || p === 'sticky') && shown(e) && covers(e);
-    }).length,
+    overlays: overlays.length,
+    overlay_details: overlays.slice(0, 5).map(e => ({
+      selector: describe(e), text: e.innerText.replace(/\s+/g, ' ').trim().slice(0, 120),
+    })),
     cls: Math.round((window.__cls || 0) * 1000) / 1000,
     slots,
     matches,
