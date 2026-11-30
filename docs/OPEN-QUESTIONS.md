@@ -6,6 +6,8 @@ Registro vivo de decisões do mantenedor e de pontos marcados `[VERIFICAR]` no p
 
 - Rename do repositório para `FiltroBR`: autorizado em 2026-11-29, mas o `gh repo rename` foi bloqueado pelo hook do ambiente e ainda não foi feito. O README e os cabeçalhos de `dist/` já usam `Esl1h/FiltroBR`, então essas URLs só passam a funcionar depois do rename. Ordem: renomear, publicar as branches e só então fazer o merge no `main`. Manter `filters.txt` por pelo menos 6 meses.
 - Seed de `src/allowlist/protected-domains.txt`: tem só os sufixos do setor público (`gov.br`, `jus.br`, `leg.br`, `mp.br`, `mil.br`), sem conferência online. Bancos, adquirentes e Pix entram por PR revisado (Fase 6).
+- Listas brasileiras antigas como pistas ([LEADS](LEADS.md)): as licenças foram lidas em 2026-11-30, mas não há parecer jurídico sobre onde termina "pista" e começa "cópia". Hoje só saem nomes de domínio. Pedir aos mantenedores da EasyList Brasil (CC BY-SA 4.0, parada desde 2021) um aval de relicenciamento é uma opção, e a issue só sai com sua confirmação.
+- Modal "crie seus anúncios" do `enjoei.com.br`: trava a rolagem e é autopromoção do próprio site. A política manda não bloquear autopromoção leve. Sem regra até você decidir.
 
 ## Decisões tomadas
 
