@@ -340,7 +340,7 @@ async def run(args) -> int:
                 async with gate:
                     try:
                         result = await crawl_site(browser, origin, configs, engines, rules, args)
-                    except Exception as err:  # one bad site must not kill the shard
+                    except Exception as err:  # noqa: BLE001; isolation is the point: one bad site must not kill the shard
                         result = {"origin": origin, "skipped": f"error: {str(err)[:150]}", "pages": []}
                 host = urlparse(origin).hostname
                 (args.out / f"{host}.json").write_text(
