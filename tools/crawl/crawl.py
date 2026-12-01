@@ -264,7 +264,9 @@ async def visit(browser, url: str, engine: Engine | None, selectors: list[str], 
         record["status"] = response.status if response else None
         await page.wait_for_timeout(args.settle * 1000)
         if engine is not None:
-            classes, ids = await page.evaluate(CLASSES_IDS_JS)
+            # A navigation race can make Playwright return None here.
+            probe = await page.evaluate(CLASSES_IDS_JS)
+            classes, ids = probe if isinstance(probe, (list, tuple)) else ([], [])
             hidden = await engine.hide(url, classes, ids)
             record["cosmetic_selectors"] = len(hidden)
             await page.evaluate(HIDE_JS, css_for(hidden))
@@ -336,7 +338,10 @@ async def run(args) -> int:
 
             async def work(origin: str) -> None:
                 async with gate:
-                    result = await crawl_site(browser, origin, configs, engines, rules, args)
+                    try:
+                        result = await crawl_site(browser, origin, configs, engines, rules, args)
+                    except Exception as err:  # one bad site must not kill the shard
+                        result = {"origin": origin, "skipped": f"error: {str(err)[:150]}", "pages": []}
                 host = urlparse(origin).hostname
                 (args.out / f"{host}.json").write_text(
                     json.dumps(result, ensure_ascii=False), encoding="utf-8"
