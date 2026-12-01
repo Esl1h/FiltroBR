@@ -30,6 +30,11 @@ def fetch(url: str, cache_dir: Path) -> str:
             err.close()
             return body_path.read_text(encoding="utf-8", errors="replace")
         raise
+    except (TimeoutError, urllib.error.URLError, OSError):
+        # Big lists over flaky links: one retry, then fail.
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=120) as resp:
+            body = resp.read()
+            etag = resp.headers.get("ETag")
 
     body_path.write_bytes(body)
     meta_path.write_text(json.dumps({"url": url, "etag": etag}))
