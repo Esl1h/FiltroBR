@@ -28,13 +28,21 @@ Registro vivo de decisões do mantenedor e de pontos marcados `[VERIFICAR]` no p
 
 Os números `L<n>` são linhas do `filters.txt` no commit `8b06792`, descritas em `tools/inventory.md`.
 
-- `src/annoyances/webmotors.com.br.txt` (L98, L99): `.overlay.overlay--active` e `.modal.modal--open` escondem qualquer modal aberto, inclusive login e checkout.
-- `src/paywall/folhadelondrina.com.br.txt` (L282): bloqueia `login.php`, e a política não bloqueia logins.
-- `src/paywall/diarinho.com.br.txt` (L286): bloqueia o `admin-ajax.php` do site inteiro.
-- `src/paywall/netdeal.com.br.txt` (L275): o Netdeal é uma plataforma de monetização; checar se pertence a anúncios e se o upstream já o cobre.
+- Verificado em 2026-12-01 (navegador real, cada item com a página aberta e inspecionada):
+  - `webmotors.com.br` (L98, L99 e `.modal--financing`): as classes `overlay--active`, `modal--open` e `modal--financing` não existem mais nem no DOM nem nos 448 KB de CSS do site (redesign). Os três seletores estão mortos e as regras saíram; o arquivo `src/annoyances/webmotors.com.br.txt` foi apagado. Se o modal voltar com novas classes, regra nova com evidência.
+  - `folhadelondrina.com.br` (L282): um artigo real carrega completo, sem redirecionamento a `login.php`, com o conteúdo legível. A regra que bloqueava `login.php` viola a política (logins) e não se justifica mais; removida junto com o arquivo. Se o muro por número de artigos voltar a redirecionar, regra nova com evidência.
+  - `diarinho.com.br` (L286): o domínio agora só responde 301 para `www.diarinho.net`, que não faz requisição a `admin-ajax.php` na home. Regra morta no domínio velho; arquivo apagado. Regras para o `.net` só com evidência do muro no domínio novo.
+  - `netdeal.com.br` (L275): sem cobertura upstream (dedupe de 2026-12-01: 0 de 122 regras iguais, netdeal não consta) e sem ocorrência no HTML das homes de infomoney, moneytimes e seudinheiro. Mantida: está só em `filtrobr-paywall.txt` (uso pessoal). Decisão final pendente do mantenedor.
+  - `bloomberglinea.com.br` (L239): o seletor Tailwind esconde o player de vídeo do próprio site (contêiner Arc/Powa com botão "Fechar"), não um anúncio. Removida. `#lazy_81337` fica para verificação em artigo.
 - `src/annoyances/uol.com.br.txt` (L165): `[id^="yt--"]` pode pegar embeds legítimos.
-- `src/ads/bloomberglinea.com.br.txt` (L239): `.p-2.block.video-size-320x180` usa só utilitárias Tailwind.
 - As demais marcadas `REVISAR` mantidas (L107, L111, L164, L167, L183, L202, L203, L207, L218, L241, L246) têm propósito não verificado, porque a Fase 0 não abriu as páginas. Em L162, L247 e L248 (`#pianoContentPrimary` e o adwall do Crusoe) a classificação como paywall é inferida.
+
+- O cabeçalho de `filtrobr-paywall.txt` lista jota.info, ft.com, wsj.com e haaretz como inalcançáveis; só jota.info e gauchazh são do Brasil, os demais ficaram fora do escopo.
+- Licença do Burlesco, antes de manter regras portadas (também na Fase 3, créditos no cabeçalho da lista `-paywall`).
+
+Seletor morto por 30 dias sai (POLICY). O crawl de 2026-12-01 mediu mortos: `#m9vmr4zn3fe .cardAd`, `#m9vmr52a` e `#mfne933n` (origem: `src/ads/receiteria.com.br.txt`). Ficam observados até 2026-12-31.
+
+Nota do crawl de fumaça de 2026-12-01 (bucket 1000, run 46682816256): os "possíveis quebras" em g1.globo.com, ge.globo.com e servicos.terra.com.br são ruído (texto idêntico, ±1 erro de console); o de shopee.com.br é o site que direcionou a carga para `verify/captcha` (detecção de bot), não uma quebra das regras.
 
 ## Discrepâncias entre o plano e o repositório
 
