@@ -6,5 +6,8 @@
   "dependencies": {
     "@adguard/aglint": "3.0.3",
     "@adguard/agtree": "4.4.0"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
   }
 }
