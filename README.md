@@ -38,10 +38,14 @@ https://raw.githubusercontent.com/Esl1h/FiltroBR/main/dist/filtrobr.txt
 
 Versão fixa, que nunca muda: troque `@main` por uma tag, por exemplo `https://cdn.jsdelivr.net/gh/Esl1h/FiltroBR@v2026.11.29.1/dist/filtrobr.txt`. Cada [release](https://github.com/Esl1h/FiltroBR/releases) traz um `SHA256SUMS` com os hashes dos arquivos.
 
-Para as outras listas, troque `filtrobr.txt` por `filtrobr-ads.txt`, `filtrobr-annoyances.txt`, `filtrobr-adguard.txt` ou `filtrobr-paywall.txt`.
+Para as outras listas, troque `filtrobr.txt` por `filtrobr-ads.txt`, `filtrobr-annoyances.txt`, `filtrobr-adguard.txt` ou `filtrobr-paywall.txt`. A URL da anti-paywall fica:
+
+```
+https://cdn.jsdelivr.net/gh/Esl1h/FiltroBR@main/dist/filtrobr-paywall.txt
+```
 
 - **Brave:** abra `brave://settings/shields/filters`, em "Custom filter lists" clique em "Add filter list" e cole a URL.
-- **uBlock Origin (Firefox):** no painel, aba "Listas de filtros", seção "Personalizado", use "Importar...", cole a URL e aplique as mudanças.
+- **uBlock Origin (Firefox):** no painel, aba "Listas de filtros", seção "Personalizado", use "Importar...", cole a URL e aplique as mudanças. Serve para o Mullvad Browser também, que já vem com o uBlock Origin.
 
 ### Configuração recomendada
 
@@ -93,7 +97,7 @@ It complements, and does not replace, AdGuard Spanish/Portuguese (shown in Brave
 - `filtrobr-adguard.txt`: the main list converted to AdGuard syntax with AdGuard's own converter (`@adguard/agtree`). Not yet tested in an AdGuard client.
 - `filtrobr-paywall.txt`: optional paywall bypass for personal use, kept apart because standard catalogs do not accept it. Some sites need User-Agent or Referer spoofing and only work with the [Burlesco userscript](https://github.com/burlesco/userscript) in Tampermonkey.
 
-Subscribe with `https://cdn.jsdelivr.net/gh/Esl1h/FiltroBR@main/dist/filtrobr.txt` (mirror: `https://raw.githubusercontent.com/Esl1h/FiltroBR/main/dist/filtrobr.txt`). In Brave, add it under `brave://settings/shields/filters`; in uBlock Origin, use "Import..." in the "Filter lists" tab.
+Subscribe with `https://cdn.jsdelivr.net/gh/Esl1h/FiltroBR@main/dist/filtrobr.txt` (mirror: `https://raw.githubusercontent.com/Esl1h/FiltroBR/main/dist/filtrobr.txt`; paywall bypass: `https://cdn.jsdelivr.net/gh/Esl1h/FiltroBR@main/dist/filtrobr-paywall.txt`). In Brave, add it under `brave://settings/shields/filters`; in uBlock Origin, use "Import..." in the "Filter lists" tab. This covers Mullvad Browser too, which ships with uBlock Origin.
 
 The DNS formats (the generator exists, but `src/network` holds no domains yet) and a coverage metric are planned but not delivered yet. A GitHub Actions workflow checks every pull request: rule policy, parser compile check, scriptlet names, upstream duplicates and dead domains. Existing subscribers of `filters.txt` keep working for at least 6 months; it mirrors the main list only.
 
