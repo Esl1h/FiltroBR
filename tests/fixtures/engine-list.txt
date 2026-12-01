@@ -1,0 +1,6 @@
+[Adblock Plus 2.0]
+! === engine fixture ===
+||ads.example^
+@@||ads.example/ok^
+example.com##.banner
+##.generic-ad

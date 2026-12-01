@@ -1,0 +1,65 @@
+name: Falso positivo
+description: O FiltroBR escondeu ou bloqueou algo que devia aparecer, ou quebrou uma página.
+title: "[falso positivo] "
+labels: ["falso-positivo"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Endereço da página
+      description: A página exata onde o problema acontece.
+      placeholder: https://exemplo.com.br/pagina
+    validations:
+      required: true
+  - type: dropdown
+    id: sem-lista
+    attributes:
+      label: Funciona com o FiltroBR desativado?
+      description: Desative só o FiltroBR, mantendo as outras listas, e recarregue a página.
+      options:
+        - Sim, volta ao normal
+        - Não, o problema continua
+        - Não testei
+    validations:
+      required: true
+  - type: dropdown
+    id: cliente
+    attributes:
+      label: Cliente
+      options:
+        - Brave Shields
+        - uBlock Origin (Firefox)
+        - uBlock Origin (Chrome ou Edge)
+        - AdGuard
+        - NextDNS ou outro DNS
+        - Outro
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do cliente
+      placeholder: Brave 1.80.x
+    validations:
+      required: true
+  - type: textarea
+    id: listas
+    attributes:
+      label: Listas ativas
+      description: Todas as listas e filtros ligados, incluindo qual lista do FiltroBR você assinou.
+    validations:
+      required: true
+  - type: textarea
+    id: print
+    attributes:
+      label: Print
+      description: Arraste a imagem para cá. Se puder, um print com o FiltroBR ligado e outro desligado.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos
+      description: O que você tentou fazer, o que aconteceu e o que devia acontecer. Se souber qual regra causa o problema (o registro do uBlock Origin mostra), cole aqui.
+    validations:
+      required: true

@@ -1,0 +1,56 @@
+name: Paywall
+description: Uma regra da lista de anti-paywall não funciona mais, ou um site brasileiro pode entrar nela.
+title: "[paywall] "
+labels: ["paywall"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O anti-paywall fica só em `filtrobr-paywall.txt`, que é opcional e para uso pessoal. Sites que exigem trocar o User-Agent ou o Referer não funcionam por filtro; para eles, use o userscript do Burlesco.
+  - type: input
+    id: url
+    attributes:
+      label: Endereço de um artigo com paywall
+      placeholder: https://exemplo.com.br/noticia/titulo-da-materia
+    validations:
+      required: true
+  - type: dropdown
+    id: cliente
+    attributes:
+      label: Cliente
+      options:
+        - Brave Shields
+        - uBlock Origin (Firefox)
+        - uBlock Origin (Chrome ou Edge)
+        - AdGuard
+        - Outro
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do cliente
+      placeholder: Brave 1.80.x
+    validations:
+      required: true
+  - type: textarea
+    id: listas
+    attributes:
+      label: Listas ativas
+      description: Diga se `filtrobr-paywall.txt` está assinada e se você também usa o userscript do Burlesco.
+    validations:
+      required: true
+  - type: textarea
+    id: print
+    attributes:
+      label: Print
+      description: Arraste a imagem para cá, mostrando o bloqueio de leitura.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos
+      description: O que acontece ao abrir o artigo, e se funcionava antes (e até quando).
+    validations:
+      required: true

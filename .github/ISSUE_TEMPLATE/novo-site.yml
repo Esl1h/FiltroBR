@@ -1,0 +1,54 @@
+name: Novo site
+description: Um site usado por brasileiros que as listas gerais não cobrem bem.
+title: "[novo site] "
+labels: ["novo-site"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Endereço de uma página do site
+      description: Uma página real (matéria ou produto), não só a home.
+      placeholder: https://exemplo.com.br/noticia/titulo-da-materia
+    validations:
+      required: true
+  - type: dropdown
+    id: cliente
+    attributes:
+      label: Cliente
+      options:
+        - Brave Shields
+        - uBlock Origin (Firefox)
+        - uBlock Origin (Chrome ou Edge)
+        - AdGuard
+        - NextDNS ou outro DNS
+        - Outro
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do cliente
+      placeholder: Brave 1.80.x
+    validations:
+      required: true
+  - type: textarea
+    id: listas
+    attributes:
+      label: Listas ativas
+      description: Confirme que a AdGuard Spanish/Portuguese, a EasyList e o FiltroBR estão ligados, e liste o resto.
+    validations:
+      required: true
+  - type: textarea
+    id: print
+    attributes:
+      label: Print
+      description: Arraste a imagem para cá, mostrando o que incomoda com as listas ligadas.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos
+      description: O que incomoda (anúncio, modal de newsletter, banner de WhatsApp ou Google News...), onde aparece e se o site tem muito acesso no Brasil.
+    validations:
+      required: true

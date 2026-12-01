@@ -58,7 +58,7 @@ https://cdn.jsdelivr.net/gh/Esl1h/FiltroBR@main/dist/filtrobr-paywall.txt
 Estes itens estão no plano do projeto, mas não foram entregues. Este README só afirma o que já funciona.
 
 - Saídas de DNS (NextDNS, AdGuard Home, Pi-hole, hosts e outras). O gerador existe (`scripts/domains.sh`), mas ainda não há domínios em `src/network`, então `dist/domains/` não é publicado.
-- Métrica pública de cobertura.
+- Métrica pública de cobertura. O crawler existe (`tools/crawl/`, workflow manual `crawl.yml`), mas ainda não houve um crawl completo; veja [`docs/COVERAGE.md`](docs/COVERAGE.md).
 
 ### Quem assinava o `filters.txt`
 

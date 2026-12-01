@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /tools/adguard
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: pip
+    directory: /tools
+    schedule:
+      interval: weekly
+
+  # adblock is pinned with = on purpose, to match the parser Brave ships; both crates move together.
+  - package-ecosystem: cargo
+    directories:
+      - /tools/compile_check
+      - /tools/engine_eval
+    schedule:
+      interval: weekly
+    groups:
+      adblock:
+        patterns: ["adblock*"]

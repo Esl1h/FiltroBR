@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A regra com defeito é de outra lista (AdGuard, EasyList, uBlock)
+    url: https://github.com/AdguardTeam/AdguardFilters/issues
+    about: Se o anúncio ou o bloqueio errado vem de uma lista que não é o FiltroBR, reporte no projeto dela. A AdGuard Spanish/Portuguese é mantida em AdguardFilters.
