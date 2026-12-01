@@ -4,10 +4,10 @@
 ! Homepage: https://github.com/Esl1h/FiltroBR
 ! Support: https://github.com/Esl1h/FiltroBR/issues
 ! License: https://github.com/Esl1h/FiltroBR/blob/main/LICENSE
-! Version: 2026.11.29.2
-! Last modified: Sun, 29 Nov 2026 12:01:10 +0000
+! Version: 2026.12.01.1
+! Last modified: Tue, 01 Dec 2026 15:58:52 +0000
 ! Expires: 1 day
-! Entries: 46
+! Entries: 44
 ! Credits: ported from the Burlesco userscript, https://github.com/burlesco/userscript
 ! Not reachable by any filter: jota.info, ft.com, wsj.com, haaretz.com, haaretz.co.il and
 ! gauchazh.clicrbs.com.br depend on User-Agent/Referer spoofing. Use the Burlesco userscript
@@ -47,9 +47,6 @@ crusoe.com.br##+js(set-cookie, crs_subscriber, 1)
 ! === cworks.cloud ===
 ||correio-static.cworks.cloud/vendor/bower_components/paywall.js/paywall.js
 
-! === diarinho.com.br ===
-||diarinho.com.br/wp-admin/admin-ajax.php
-
 ! === diariodaregiao.com.br ===
 ! ported from user-antipaywall.js (8b06792), not yet tested in a browser
 diariodaregiao.com.br##.noticia-texto:style(display: block !important)
@@ -75,9 +72,6 @@ estadao.com.br##+js(set-constant, pwz, noopFunc)
 
 ! === fivewall.com.br ===
 ||fivewall.com.br^
-
-! === folhadelondrina.com.br ===
-||folhadelondrina.com.br/login.php*
 
 ! === gazetadopovo.com.br ===
 www.gazetadopovo.com.br###pianoContentPrimary

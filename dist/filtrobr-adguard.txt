@@ -4,10 +4,10 @@
 ! Homepage: https://github.com/Esl1h/FiltroBR
 ! Support: https://github.com/Esl1h/FiltroBR/issues
 ! License: https://github.com/Esl1h/FiltroBR/blob/main/LICENSE
-! Version: 2026.11.29.1
-! Last modified: Sun, 29 Nov 2026 12:08:26 +0000
+! Version: 2026.12.01.1
+! Last modified: Tue, 01 Dec 2026 15:58:52 +0000
 ! Expires: 1 day
-! Entries: 76
+! Entries: 72
 
 ! === abril.com.br ===
 quatrorodas.abril.com.br##.ads.after-text.noreadme-audima
@@ -22,7 +22,6 @@ www.adrenaline.com.br##.section-videos-banner.d-none.d-lg-block.perfmatters-lazy
 
 ! === bloomberglinea.com.br ===
 www.bloomberglinea.com.br##[id^="arcad-feature-"]
-www.bloomberglinea.com.br##.p-2.block.video-size-320x180
 ! FRAGIL
 www.bloomberglinea.com.br###lazy_81337 .flex-chain .mb-4
 
@@ -143,8 +142,3 @@ www.folha.uol.com.br###top-signup-close
 www.folha.uol.com.br###c-top-signup-inner
 www1.folha.uol.com.br###top-signup-close
 www1.folha.uol.com.br###c-top-signup-inner
-
-! === webmotors.com.br ===
-www.webmotors.com.br##.modal--content.modal--financing
-www.webmotors.com.br##.overlay.overlay--active
-www.webmotors.com.br##.modal.modal--open
