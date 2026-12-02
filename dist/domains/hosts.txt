@@ -1,0 +1,13 @@
+# Title: FiltroBR: domínios (hosts)
+# Description: Domínios bloqueados pela FiltroBR, derivados de src/network. Domínios protegidos nunca entram.
+# Homepage: https://github.com/Esl1h/FiltroBR
+# License: https://github.com/Esl1h/FiltroBR/blob/main/LICENSE
+# Entries: 7
+
+0.0.0.0 cnt.trvdp.com
+0.0.0.0 dev.visualwebsiteoptimizer.com
+0.0.0.0 fundingchoicesmessages.google.com
+0.0.0.0 grumft.com
+0.0.0.0 npttech.com
+0.0.0.0 onesignal.com
+0.0.0.0 popups.rdstation.com.br

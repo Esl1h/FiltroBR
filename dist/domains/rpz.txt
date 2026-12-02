@@ -1,0 +1,23 @@
+; Title: FiltroBR: domínios (rpz)
+; Description: Domínios bloqueados pela FiltroBR, derivados de src/network. Domínios protegidos nunca entram.
+; Homepage: https://github.com/Esl1h/FiltroBR
+; License: https://github.com/Esl1h/FiltroBR/blob/main/LICENSE
+; Entries: 7
+
+$TTL 300
+@ IN SOA localhost. root.localhost. 1796173782 3600 900 2592000 7200
+  IN NS localhost.
+cnt.trvdp.com CNAME .
+*.cnt.trvdp.com CNAME .
+dev.visualwebsiteoptimizer.com CNAME .
+*.dev.visualwebsiteoptimizer.com CNAME .
+fundingchoicesmessages.google.com CNAME .
+*.fundingchoicesmessages.google.com CNAME .
+grumft.com CNAME .
+*.grumft.com CNAME .
+npttech.com CNAME .
+*.npttech.com CNAME .
+onesignal.com CNAME .
+*.onesignal.com CNAME .
+popups.rdstation.com.br CNAME .
+*.popups.rdstation.com.br CNAME .

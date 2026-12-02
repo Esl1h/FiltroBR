@@ -4,10 +4,30 @@
 ! Homepage: https://github.com/Esl1h/FiltroBR
 ! Support: https://github.com/Esl1h/FiltroBR/issues
 ! License: https://github.com/Esl1h/FiltroBR/blob/main/LICENSE
-! Version: 2026.12.01.1
-! Last modified: Tue, 01 Dec 2026 15:58:52 +0000
+! Version: 2026.12.02.1
+! Last modified: Wed, 02 Dec 2026 01:09:59 +0000
 ! Expires: 1 day
-! Entries: 45
+! Entries: 52
+
+! === ads ===
+! 2026-12-01 crawl run 46734197750: anti-adblock da Globo (autoesporte, o globo, extra), 10 páginas, 427 requisições
+||npttech.com^
+! 2026-12-01 crawl run 46734197750: adtech brasileira (bne.com.br, correio24horas, netvasco), 3 páginas
+||grumft.com^
+! 2026-12-01 crawl run 46734197750: mensagens de recuperação de anúncio do Google, 21 páginas, 1.084 requisições
+||fundingchoicesmessages.google.com^
+
+! === annoyances ===
+! 2026-12-01 crawl run 46734197750: popups de newsletter RD Station, 15 páginas (boomsistemas, correiodoestado)
+||popups.rdstation.com.br^
+
+! === trackers ===
+! 2026-12-01 crawl run 46734197750: push marketing, 34 páginas (ssotica, grancursos, dol.com.br)
+||onesignal.com^
+! 2026-12-01 crawl run 46734197750: A/B testing (estacio, eudora, lojavirtualtim), 18 páginas
+||dev.visualwebsiteoptimizer.com^
+! 2026-12-01 crawl run 46734197750: tracker (conjur, olhardigital, netflu), 4 páginas
+||cnt.trvdp.com^
 
 ! === abril.com.br ===
 quatrorodas.abril.com.br##.ads.after-text.noreadme-audima
