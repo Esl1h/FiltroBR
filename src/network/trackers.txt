@@ -1,0 +1,7 @@
+! === trackers ===
+! 2026-12-01 crawl run 46734197750: push marketing, 34 páginas (ssotica, grancursos, dol.com.br)
+||onesignal.com^
+! 2026-12-01 crawl run 46734197750: A/B testing (estacio, eudora, lojavirtualtim), 18 páginas
+||dev.visualwebsiteoptimizer.com^
+! 2026-12-01 crawl run 46734197750: tracker (conjur, olhardigital, netflu), 4 páginas
+||cnt.trvdp.com^

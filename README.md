@@ -57,7 +57,7 @@ https://cdn.jsdelivr.net/gh/Esl1h/FiltroBR@main/dist/filtrobr-paywall.txt
 
 Estes itens estão no plano do projeto, mas não foram entregues. Este README só afirma o que já funciona.
 
-- Saídas de DNS (NextDNS, AdGuard Home, Pi-hole, hosts e outras). O gerador existe (`scripts/domains.sh`), mas ainda não há domínios em `src/network`, então `dist/domains/` não é publicado.
+- Saídas de DNS (NextDNS, AdGuard Home, Pi-hole, hosts e outras). O gerador existe (`scripts/domains.sh`) e `src/network` tem os primeiros domínios (anúncios, trackers e popups de newsletter do crawl de 2026-12-01), então `dist/domains/` já é gerado. O sync com a API do NextDNS continua pendente de decisão (precisa de secrets e o `PUT` apaga entradas manuais).
 - Métrica pública de cobertura. O crawler existe (`tools/crawl/`, workflow manual `crawl.yml`), mas ainda não houve um crawl completo; veja [`docs/COVERAGE.md`](docs/COVERAGE.md).
 
 ### Quem assinava o `filters.txt`
@@ -99,6 +99,6 @@ It complements, and does not replace, AdGuard Spanish/Portuguese (shown in Brave
 
 Subscribe with `https://cdn.jsdelivr.net/gh/Esl1h/FiltroBR@main/dist/filtrobr.txt` (mirror: `https://raw.githubusercontent.com/Esl1h/FiltroBR/main/dist/filtrobr.txt`; paywall bypass: `https://cdn.jsdelivr.net/gh/Esl1h/FiltroBR@main/dist/filtrobr-paywall.txt`). In Brave, add it under `brave://settings/shields/filters`; in uBlock Origin, use "Import..." in the "Filter lists" tab. This covers Mullvad Browser too, which ships with uBlock Origin.
 
-The DNS formats (the generator exists, but `src/network` holds no domains yet) and a coverage metric are planned but not delivered yet. A GitHub Actions workflow checks every pull request: rule policy, parser compile check, scriptlet names, upstream duplicates and dead domains. Existing subscribers of `filters.txt` keep working for at least 6 months; it mirrors the main list only.
+The DNS formats are generated from `src/network`, which now holds the first domains (ads, trackers and newsletter popups from the 2026-12-01 crawl), so `dist/domains/` is produced. The NextDNS sync is still pending a maintainer decision (needs secrets, and its `PUT` wipes manual entries). The crawl has run in full once (bucket 50.000, 2026-12-01); the report still lands only as a run artifact, not in `docs/COVERAGE.md`. A GitHub Actions workflow checks every pull request: rule policy, parser compile check, scriptlet names, upstream duplicates and dead domains. Existing subscribers of `filters.txt` keep working for at least 6 months; it mirrors the main list only.
 
 Read the [content policy](docs/POLICY.md) before proposing a rule. Rules are CC0 1.0; build scripts are MIT.

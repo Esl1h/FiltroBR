@@ -1,0 +1,7 @@
+! === ads ===
+! 2026-12-01 crawl run 46734197750: anti-adblock da Globo (autoesporte, o globo, extra), 10 páginas, 427 requisições
+||npttech.com^
+! 2026-12-01 crawl run 46734197750: adtech brasileira (bne.com.br, correio24horas, netvasco), 3 páginas
+||grumft.com^
+! 2026-12-01 crawl run 46734197750: mensagens de recuperação de anúncio do Google, 21 páginas, 1.084 requisições
+||fundingchoicesmessages.google.com^
