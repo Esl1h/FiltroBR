@@ -1,2 +1,2 @@
 ruff==0.17.6
-playwright==1.65.2
+playwright==1.65.3
