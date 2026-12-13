@@ -5,4 +5,4 @@ edition = "2021"
 publish = false
 
 [dependencies]
-adblock = { version = "=0.13.6", features = ["css-validation"] }
+adblock = { version = "=0.13.7", features = ["css-validation"] }
