@@ -5,7 +5,7 @@
   "description": "AdGuard tooling for FiltroBR: converts the list to AdGuard syntax and lints it",
   "dependencies": {
     "@adguard/aglint": "3.0.3",
-    "@adguard/agtree": "4.4.0"
+    "@adguard/agtree": "5.0.1"
   },
   "overrides": {
     "zod": "^4.6.6"
